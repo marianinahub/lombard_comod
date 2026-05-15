@@ -11,36 +11,30 @@ import Contact from "./components/contact/Contact";
 import Footer from "./components/footer/Footer";
 import Shop from "./components/shop/Shop";
 import ProductPage from "./components/pages/ProductPage";
+import AddProduct from "./components/shop/AddProduct";
 
 function Home() {
   return (
     <main>
       <Hero />
-
       <div style={{ height: "40px" }} />
-      
-       <Calculator />
 
+      <Calculator />
       <div style={{ height: "40px" }} />
 
       <Services />
-
       <div style={{ height: "40px" }} />
 
       <Shop />
-
       <div style={{ height: "40px" }} />
 
       <Advantages />
-
       <div style={{ height: "40px" }} />
 
       <About />
-
       <div style={{ height: "40px" }} />
 
       <Reviews />
-
       <div style={{ height: "40px" }} />
 
       <Contact />
@@ -54,8 +48,22 @@ export default function App() {
       <Header />
 
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/product/:id" element={<ProductPage />} />
+
+        <Route
+          path="/"
+          element={<Home />}
+        />
+
+        <Route
+          path="/product/:id"
+          element={<ProductPage />}
+        />
+
+        <Route
+          path="/admin/add-product"
+          element={<AddProduct />}
+        />
+
       </Routes>
 
       <Footer />

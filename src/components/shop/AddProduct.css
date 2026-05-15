@@ -1,0 +1,21 @@
+.add-form {
+  max-width: 500px;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.add-form input,
+.add-form select {
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid #333;
+  background: #111;
+  color: white;
+  font-size: 16px;
+}
+
+.add-form button {
+  margin-top: 10px;
+}

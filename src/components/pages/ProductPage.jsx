@@ -1,125 +1,200 @@
+import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { products } from "/src/components/data/products";
+import { supabase } from "../../lib/supabase";
 import "./product.css";
 
 export default function ProductPage() {
+
   const { id } = useParams();
 
-  const product = products.find((p) => p.id.toString() === id);
-
-  const [activeImg, setActiveImg] = useState("");
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [showFullDesc, setShowFullDesc] = useState(false);
 
   useEffect(() => {
-    if (product) {
-      setActiveImg(product.img);
-    }
-  }, [product]);
+    fetchProduct();
+  }, []);
 
-  if (!product) {
+  const fetchProduct = async () => {
+
+    const { data, error } = await supabase
+      .from("products")
+      .select("*")
+      .eq("id", id)
+      .single();
+
+    if (error) {
+      console.log(error);
+      setLoading(false);
+      return;
+    }
+
+    setProduct(data);
+    setLoading(false);
+
+  };
+
+  if (loading) {
     return (
-      <div className="section">
-        <div className="container">
-          <h2>Товар не знайдено</h2>
-          <Link to="/">← Назад</Link>
-        </div>
-      </div>
+      <section className="product-page loading-page">
+        <div className="loader" />
+      </section>
     );
   }
 
-  const tgMessage = encodeURIComponent(
-    `Хочу купити ${product.title} (${product.id}) за ${product.price} грн`
-  );
-
-  const related = products.filter(
-    (p) => p.category === product.category && p.id !== product.id
-  );
+  if (!product) {
+    return (
+      <section className="product-page loading-page">
+        <h2>Товар не знайдено 😢</h2>
+      </section>
+    );
+  }
 
   return (
-    <section className="section">
-      <div className="container product-page">
 
-        {/* LEFT */}
+    <section className="section">
+
+      <div className="product-page">
+
+        {/* IMAGE */}
+
         <div className="gallery">
+
           <div className="main-image">
-            <img src={activeImg || product.img} alt={product.title} />
+
+            <img
+              src={product.image}
+              alt={product.title}
+              className="product-main-image"
+            />
+
           </div>
+
         </div>
 
-        {/* RIGHT */}
+        {/* INFO */}
+
         <div className="product-info">
 
-          <h1 className="product-title">{product.title}</h1>
+          {/* BADGES */}
+
+          <div className="product-badges">
+
+            <div className="product-badge">
+              {product.condition === "used"
+                ? "Б/У"
+                : "Новий"}
+            </div>
+
+            <div className="product-badge">
+              {product.category}
+            </div>
+
+            <div className="product-badge green-badge">
+              В наявності
+            </div>
+
+          </div>
+
+          {/* TITLE */}
+
+          <h1 className="product-title">
+            {product.title}
+          </h1>
+
+          {/* PRICE */}
 
           <div className="price-block">
+
             <span className="price-big">
               {product.price.toLocaleString()} грн
             </span>
-            <span className="price-note">Актуальна ціна</span>
+
+            <span className="price-note">
+              Ціна може змінюватися залежно від стану товару
+            </span>
+
           </div>
 
-          <div className="stock">✔ В наявності</div>
+          {/* DESCRIPTION */}
 
-          <p className="product-desc">
-            Оригінальний товар у хорошому стані. Перевірений експертами ломбарду.
-          </p>
+          <div className="product-description-card">
 
-          <a
-            href={`https://t.me/mariianina?text=${tgMessage}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="buy-btn"
-          >
-            Написати в Telegram
-          </a>
+            <h3 className="desc-title">
+              Опис товару
+            </h3>
+
+           <div className="description-wrapper">
+
+  <p className={`product-desc ${showFullDesc ? "expanded" : ""}`}>
+    {product.description ||
+      "Опис товару скоро буде додано."}
+  </p>
+
+  {product.description?.length > 180 && (
+    <button
+      className="toggle-desc"
+      onClick={() =>
+        setShowFullDesc(!showFullDesc)
+      }
+    >
+      {showFullDesc
+        ? "Згорнути"
+        : "Показати більше"}
+    </button>
+  )}
+
+</div>
+
+          </div>
+
+                    {/* BUTTONS */}
+
+          <div className="product-actions">
+
+            <a
+              href="https://t.me/"
+              target="_blank"
+              rel="noreferrer"
+              className="buy-btn"
+            >
+              Написати в Telegram
+            </a>
+
+          </div>
+
+          {/* TRUST BLOCK */}
 
           <div className="trust">
-            <div>✔ Перевірено експертами</div>
-            <div>✔ Оригінальний товар</div>
-            <div>✔ Швидка відправка</div>
+
+            <div>
+              ✅ Перевірений товар
+            </div>
+
+            <div>
+              🚚 Швидка відправка по Україні
+            </div>
+
+            <div>
+              🔒 Гарантія безпеки покупки
+            </div>
+
           </div>
 
-          <Link to="/" className="back-link">
+          {/* BACK */}
+
+          <Link
+            to="/"
+            className="back-link"
+          >
             ← Назад до магазину
           </Link>
 
         </div>
-      </div>
 
-      {/* RELATED */}
-      {related.length > 0 && (
-        <div className="container related">
-          <h3>Схожі товари</h3>
-
-          <div className="shop-grid">
-            {related.map((p, i) => (
-              <Link
-                key={p.id + "-" + i}
-                to={`/product/${p.id}`}
-                className="related-card"
-              >
-                <div className="related-img">
-                  <img src={p.img} alt={p.title} />
-                </div>
-                <p>{p.title}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* MOBILE CTA */}
-      <div className="sticky-cta">
-        <a
-          href={`https://t.me/mariianina?text=${tgMessage}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-primary"
-        >
-          Написати в Telegram
-        </a>
       </div>
 
     </section>
+
   );
 }

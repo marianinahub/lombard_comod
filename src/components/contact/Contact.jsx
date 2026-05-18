@@ -1,13 +1,28 @@
 import "./contact.css";
-import { useState } from "react";
-import { FaClock } from "react-icons/fa";
+
+import {
+  useState
+} from "react";
+
+import {
+  FaClock,
+  FaPhoneAlt,
+  FaShieldAlt,
+  FaBolt
+} from "react-icons/fa";
+
 import Map from "../map/Map";
 
 export default function Contact() {
+
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [showToast, setShowToast] = useState(false);
+
+  const [loading, setLoading] =
+    useState(false);
+
+  const [showToast, setShowToast] =
+    useState(false);
 
   const schedule = {
     0: null,
@@ -21,110 +36,303 @@ export default function Contact() {
   };
 
   const getWorkStatus = () => {
+
     const now = new Date();
+
     const day = now.getDay();
+
     const hour = now.getHours();
 
     const today = schedule[day];
 
     if (!today) {
-      return { text: "Зачинено", sub: "Пн–Нд", open: false };
+
+      return {
+        text: "Зачинено",
+        sub: "Пн–Нд",
+        open: false
+      };
+
     }
 
-    const { open, close } = today;
+    const {
+      open,
+      close
+    } = today;
 
-    if (hour >= open && hour < close) {
-      return { text: "Відкрито", sub: `${open}:00–${close}:00`, open: true };
+    if (
+      hour >= open &&
+      hour < close
+    ) {
+
+      return {
+        text: "Відкрито",
+        sub: `${open}:00–${close}:00`,
+        open: true
+      };
+
     }
 
-    return { text: "Зачинено", sub: `${open}:00–${close}:00`, open: false };
+    return {
+      text: "Зачинено",
+      sub: `${open}:00–${close}:00`,
+      open: false
+    };
+
   };
 
   const work = getWorkStatus();
 
   const handleSubmit = async () => {
+
     if (!name || !phone) return;
 
     setLoading(true);
 
     try {
-      const TOKEN = import.meta.env.VITE_TELEGRAM_TOKEN;
-      const CHAT_ID = import.meta.env.VITE_TELEGRAM_CHAT_ID;
 
-      await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: CHAT_ID,
-          text: `${name} ${phone}`
-        })
-      });
+      const TOKEN =
+        import.meta.env
+          .VITE_TELEGRAM_TOKEN;
+
+      const CHAT_ID =
+        import.meta.env
+          .VITE_TELEGRAM_CHAT_ID;
+
+      await fetch(
+        `https://api.telegram.org/bot${TOKEN}/sendMessage`,
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type":
+              "application/json"
+          },
+
+          body: JSON.stringify({
+            chat_id: CHAT_ID,
+            text: `${name} ${phone}`
+          })
+        }
+      );
 
       setShowToast(true);
+
       setName("");
       setPhone("");
+
     } catch {}
 
     setLoading(false);
-    setTimeout(() => setShowToast(false), 2000);
+
+    setTimeout(
+      () => setShowToast(false),
+      2500
+    );
+
   };
 
   return (
-    <section className="contact" id="contact">
 
-      {/* MAP BACKGROUND */}
-      <div className="contact-bg">
-        <Map />
-      </div>
+    <section
+      className="contact section"
+      id="contact"
+    >
 
-      <div className="contact-inner">
+      <div className="container">
 
-        {/* RIGHT COLUMN (графік + форма) */}
-        <div className="contact-form-wrap">
+        {/* HEADER */}
 
-          <div className={`contact-worktime ${work.open ? "open" : "closed"}`}>
-            <FaClock />
-            <div>
-              <div className="work-main">{work.text}</div>
-              <div className="work-sub"><p>{work.sub}</p></div>
-            </div>
+        <div className="contact-header fade-in">
+
+          <span className="contact-label">
+            Контакти
+          </span>
+
+          <h2 className="contact-heading">
+
+            Зв'яжіться
+            <span>
+              з нами
+            </span>
+
+          </h2>
+
+          <p className="contact-subtitle">
+
+            Швидка консультація,
+            онлайн оцінка та
+            допомога спеціаліста
+            всього за кілька хвилин.
+
+          </p>
+
+        </div>
+
+        {/* GRID */}
+
+        <div className="contact-grid">
+
+          {/* MAP */}
+
+          <div className="contact-map">
+
+            <Map />
+
           </div>
 
-          <div className="contact-card">
+          {/* RIGHT */}
 
-  <h3 className="contact-title">
-    Залишити заявку
-  </h3>
+          <div className="contact-side">
 
-  <p className="contact-desc">
-    Передзвонимо протягом 5 хвилин
-  </p>
+            {/* STATUS */}
 
-  <input
-    placeholder="Ім’я"
-    value={name}
-    onChange={(e) => setName(e.target.value)}
-  />
+            <div
+              className={`contact-status ${
+                work.open
+                  ? "open"
+                  : "closed"
+              }`}
+            >
 
-  <input
-    placeholder="Телефон"
-    value={phone}
-    onChange={(e) =>
-      setPhone(e.target.value.replace(/\D/g, "").slice(0, 12))
-    }
-  />
+              <div className="status-icon">
+                <FaClock />
+              </div>
 
-  <button onClick={handleSubmit} disabled={loading}>
-    {loading ? "Відправка..." : "Отримати гроші"}
-  </button>
+              <div>
 
-</div>
+                <div className="status-title">
+                  {work.text}
+                </div>
+
+                <div className="status-time">
+                  {work.sub}
+                </div>
+
+              </div>
+
+            </div>
+
+            {/* CARD */}
+
+            <div className="contact-card">
+
+              <div className="contact-card-glow"></div>
+
+              <span className="form-badge">
+                Онлайн заявка
+              </span>
+
+              <h3 className="contact-title">
+                Отримати гроші
+              </h3>
+
+              <p className="contact-desc">
+
+                Залиште заявку —
+                ми передзвонимо
+                протягом 5 хвилин.
+
+              </p>
+
+              {/* INPUT */}
+
+              <div className="input-group">
+
+                <label>
+                  Ім’я
+                </label>
+
+                <input
+                  placeholder="Ваше ім’я"
+                  value={name}
+                  onChange={(e) =>
+                    setName(
+                      e.target.value
+                    )
+                  }
+                />
+
+              </div>
+
+              {/* PHONE */}
+
+              <div className="input-group">
+
+                <label>
+                  Телефон
+                </label>
+
+                <input
+                  placeholder="+380..."
+                  value={phone}
+                  onChange={(e) =>
+                    setPhone(
+                      e.target.value
+                        .replace(/\D/g, "")
+                        .slice(0, 12)
+                    )
+                  }
+                />
+
+              </div>
+
+              {/* FEATURES */}
+
+              <div className="contact-features">
+
+                <span>
+                  <FaBolt />
+                  Швидко
+                </span>
+
+                <span>
+                  <FaShieldAlt />
+                  Безпечно
+                </span>
+
+                <span>
+                  <FaPhoneAlt />
+                  Передзвонимо
+                </span>
+
+              </div>
+
+              {/* BUTTON */}
+
+              <button
+                onClick={handleSubmit}
+                disabled={loading}
+                className="contact-btn"
+              >
+
+                {loading
+                  ? "Відправка..."
+                  : "Отримати гроші"}
+
+              </button>
+
+            </div>
+
+          </div>
 
         </div>
 
       </div>
 
-      {showToast && <div className="toast">Повідомлення надіслано</div>}
+      {/* TOAST */}
+
+      {showToast && (
+
+        <div className="toast">
+
+          Повідомлення надіслано ✅
+
+        </div>
+
+      )}
+
     </section>
+
   );
 }

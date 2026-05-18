@@ -1,93 +1,156 @@
-import heroImg from "/src/assets/hero.jpg";
+import heroImg from "../../assets/hero-tech.png";
+
+import {
+  ShieldCheck,
+  Zap,
+  Percent,
+  Lock,
+} from "lucide-react";
+
 import "./hero.css";
 
 export default function Hero() {
-  return (
-    <section className="hero">
 
-      {/* WAVE */}
-      <svg className="hero-wave" viewBox="0 0 800 600">
-        <path
-          d="M800,0 C500,200 500,400 800,600 L800,0 Z"
-          fill="url(#grad)"
-        />
-        <defs>
-          <linearGradient id="grad" x1="0" x2="1">
-            <stop offset="0%" stopColor="#0b5ed7" />
-            <stop offset="100%" stopColor="#1d4ed8" />
-          </linearGradient>
-        </defs>
-      </svg>
+  return (
+
+    <section className="hero">
 
       <div className="hero-container">
 
         <div className="hero-main">
 
-          {/* IMAGE */}
-          <div className="hero-image">
-            <img src={heroImg} alt="Кредит онлайн" />
-          </div>
+          {/* LEFT */}
 
-          {/* TEXT */}
-          <div className="hero-left">
+          <div className="hero-content">
 
-            <h1>
-              ЛОМБАРД <br />ШВИДКИЙ  КРЕДИТ
+            <div className="hero-badge">
+              Ломбард • Комісійний магазин
+            </div>
+
+            <h1 className="hero-title">
+
+              КОМОД
+
+              <span>
+                НАВІТЬ БІЛЬШЕ,
+              </span>
+
+              НІЖ ОЧІКУЄШ
+
             </h1>
 
-            <p>
-              З нами вигідно і безпечно.
+            <p className="hero-subtitle">
+
+              Кредит під заставу техніки та золота.
+              Швидка оцінка, чесні умови та
+              максимальна безпека.
+
             </p>
 
             {/* BUTTONS */}
+
             <div className="hero-actions">
 
-              <a href="#calculator" className="btn btn-primary">
-{/* RIGHT ARROW */}
-  <svg className="btn-arrow right" viewBox="0 0 24 24">
-    <path
-      d="M5 12h14M13 6l6 6-6 6"
-      stroke="currentColor"
-      strokeWidth="2"
-      fill="none"
-    />
-  </svg>
+              <a
+                href="#calculator"
+                className="hero-btn primary"
+              >
+                Оцінити онлайн
+              </a>
 
-  <span className="btn-text">Оцінка онлайн</span>
-
-  {/* LEFT ARROW */}
-  <svg className="btn-arrow left" viewBox="0 0 24 24">
-    <path
-      d="M19 12H5M11 6l-6 6 6 6"
-      stroke="currentColor"
-      strokeWidth="2"
-      fill="none"
-    />
-  </svg>
-
-</a>
-
-              <a href="#shop" className="btn btn-glass">
-                <div className="btn-icon">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M3 6h18l-2 12H5L3 6z" stroke="currentColor" strokeWidth="1.8" fill="none"/>
-                    <path d="M8 6a4 4 0 018 0" stroke="currentColor" strokeWidth="1.8" fill="none"/>
-                  </svg>
-                </div>
-                <span>Вигідні комісійні товари</span>
+              <a
+                href="#shop"
+                className="hero-btn glass"
+              >
+                Перейти в магазин
               </a>
 
             </div>
 
-            {/* TRUST */}
-            <div className="hero-trust">
-              ✔ Без довідок • ✔ Без прихованих комісій • ✔ Швидке рішення
+          </div>
+
+          {/* RIGHT */}
+
+          <div className="hero-image-wrap">
+
+            <div className="hero-image-card">
+
+              <img
+                src={heroImg}
+                alt="Комод"
+                className="hero-image"
+              />
+
             </div>
 
           </div>
 
         </div>
+
+        {/* FEATURES */}
+
+        <div className="hero-features">
+
+          <Feature
+            icon={<ShieldCheck />}
+            title="Надійно"
+            text="Ваші речі під захистом"
+          />
+
+          <Feature
+            icon={<Zap />}
+            title="Швидко"
+            text="Оцінка за 5–15 хв"
+          />
+
+          <Feature
+            icon={<Percent />}
+            title="Вигідно"
+            text="Найкращі умови"
+          />
+
+          <Feature
+            icon={<Lock />}
+            title="Безпечно"
+            text="Чесні умови"
+          />
+
+        </div>
+
       </div>
+
     </section>
+
+  );
+}
+
+function Feature({
+  icon,
+  title,
+  text,
+}) {
+
+  return (
+
+    <div className="hero-feature">
+
+      <div className="feature-icon">
+        {icon}
+      </div>
+
+      <div>
+
+        <div className="feature-title">
+          {title}
+        </div>
+
+        <div className="feature-text">
+          {text}
+        </div>
+
+      </div>
+
+    </div>
+
   );
 }

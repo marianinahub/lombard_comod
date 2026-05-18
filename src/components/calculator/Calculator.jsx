@@ -80,31 +80,37 @@ const GOLD_PRICES = {
     <section id="calculator" className="section">
       <div className="container">
 
-        <h2 className="title">Онлайн калькулятор</h2>
-         <p className="calc-lead">
-            Оцініть вартість золота, срібла, техніки, авто або діамантів за 1 хвилину
-          </p>
+        <div className="calc-header fade-in">
+
+  <span className="calc-label">
+    Онлайн оцінка
+  </span>
+
+  <h2 className="calc-title">
+    Калькулятор 
+    <span>
+       оцінки застави
+    </span>
+  </h2>
+
+  <p className="calc-lead">
+    Оцініть вартість золота, срібла,
+    техніки, авто або діамантів
+    всього за 1 хвилину.
+  </p>
+
+</div>
         <div className="card">
 
           {/* 🔥 ТАБИ (FIX OVERFLOW) */}
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(120px,1fr))",
-              gap: "10px",
-              marginBottom: "20px"
-            }}
-          >
+         <div className="calc-tabs">
             {["gold", "silver", "tech", "auto", "diamond"].map((t) => (
               <button
                 key={t}
                 onClick={() => setType(t)}
-                className="btn"
-                style={{
-                  background: type === t ? "#1387B8" : "#f1f5f9",
-                  color: type === t ? "#fff" : "#000",
-                  width: "100%"
-                }}
+                className={`calc-tab ${
+  type === t ? "active" : ""
+}`}
               >
                 {{
                   gold: "Золото",
@@ -121,59 +127,117 @@ const GOLD_PRICES = {
             {/* LEFT */}
             <div className="form-card">
 
-  <h3 style={{ marginBottom: "15px" }}>
+  <h3 className="input-title">
     Введіть дані
   </h3>
 
   {(type === "gold" || type === "silver") && (
     <>
-      {/* ПРОБА */}
-      <select
-        className="input"
-        value={type === "gold" ? goldSample : silverSample}
-        onChange={(e) =>
-          type === "gold"
-            ? setGoldSample(+e.target.value)
-            : setSilverSample(+e.target.value)
-        }
-      >
-        {(type === "gold"
-          ? Object.keys(GOLD_PRICES)
-          : Object.keys(SILVER_PRICES)
-        ).map((s) => (
-          <option key={s}>{s}</option>
-        ))}
-      </select>
+     {/* ПРОБА */}
 
-      {/* КАТЕГОРІЯ */}
-      <select
-        className="input"
-        value={category}
-        onChange={(e) => setCategory(+e.target.value)}
-      >
-        <option value={1}>1 категорія</option>
-        <option value={2}>2 категорія</option>
-        <option value={3}>3 категорія</option>
-      </select>
+<div className="input-group">
 
-      {/* ЦІНА ЗА ГРАМ */}
-      <p style={{ color: "#64748b", marginBottom: "10px" }}>
-        Ціна за грам:{" "}
-        <b style={{ color: "#1387B8" }}>
-          {type === "gold"
-            ? getGoldPrice()
-            : getSilverPrice()} грн
-        </b>
-      </p>
+  <label className="input-label">
+    Проба
+  </label>
 
+  <select
+    className="input"
+    value={
+      type === "gold"
+        ? goldSample
+        : silverSample
+    }
+    onChange={(e) =>
+      type === "gold"
+        ? setGoldSample(+e.target.value)
+        : setSilverSample(+e.target.value)
+    }
+  >
+
+    {(type === "gold"
+      ? Object.keys(GOLD_PRICES)
+      : Object.keys(SILVER_PRICES)
+    ).map((s) => (
+
+      <option key={s}>
+        {s}
+      </option>
+
+    ))}
+
+  </select>
+
+</div>
+
+     {/* КАТЕГОРІЯ */}
+
+<div className="input-group">
+
+  <label className="input-label">
+    Категорія
+  </label>
+
+  <select
+    className="input"
+    value={category}
+    onChange={(e) =>
+      setCategory(+e.target.value)
+    }
+  >
+
+    <option value={1}>
+      1 категорія
+    </option>
+
+    <option value={2}>
+      2 категорія
+    </option>
+
+    <option value={3}>
+      3 категорія
+    </option>
+
+  </select>
+
+</div>
+
+{/* ЦІНА ЗА ГРАМ */}
+
+<div className="price-info">
+
+  <span className="price-info-label">
+    Ціна за грам
+  </span>
+
+  <div className="price-info-value">
+
+    {type === "gold"
+      ? getGoldPrice()
+      : getSilverPrice()} грн
+
+  </div>
+
+</div>
       {/* ВАГА */}
-      <input
-        className="input"
-        type="number"
-        value={weight}
-        onChange={(e) => setWeight(+e.target.value)}
-      />
-      <label style={{ fontSize: "14px", color: "#64748b" }}>
+      <div className="input-group">
+
+  <label className="input-label">
+    Вага (г)
+  </label>
+
+  <input
+    className="input"
+    type="number"
+    value={weight}
+    onChange={(e) =>
+      setWeight(+e.target.value)
+    }
+    placeholder="Введіть вагу"
+  />
+
+</div>
+      <label className="input-label">
   Термін: {days} днів
 </label>
 
@@ -246,40 +310,128 @@ const GOLD_PRICES = {
 
   {type === "diamond" && (
   <>
-    <h3>Оцінка діамантів</h3>
 
-    <input
-      type="number"
-      className="input"
-      value={carat}
-      onChange={(e) => setCarat(+e.target.value)}
-      placeholder="Карат"
-    />
+    <div className="diamond-header">
 
-    <select
-      className="input"
-      value={clarity}
-      onChange={(e) => setClarity(e.target.value)}
-    >
-      <option value="IF">IF</option>
-      <option value="VVS1">VVS1</option>
-      <option value="VS1">VS1</option>
-      <option value="SI1">SI1</option>
-    </select>
+      <span className="diamond-badge">
+        💎 Premium
+      </span>
 
-    <select
-      className="input"
-      value={color}
-      onChange={(e) => setColor(e.target.value)}
-    >
-      <option value="D">D</option>
-      <option value="F">F</option>
-      <option value="G">G</option>
-      <option value="H">H</option>
-    </select>
+      <h3 className="diamond-title">
+        Оцінка діамантів
+      </h3>
+
+      <p className="diamond-text">
+        Вкажіть характеристики діаманту
+        для попередньої онлайн оцінки.
+      </p>
+
+    </div>
+
+    {/* КАРАТ */}
+
+    <div className="input-group">
+
+      <label className="input-label">
+        💎 Карат
+      </label>
+
+      <input
+        type="number"
+        className="input"
+        value={carat}
+        onChange={(e) =>
+          setCarat(+e.target.value)
+        }
+        placeholder="Наприклад: 0.5"
+      />
+
+    </div>
+
+    {/* ЧИСТОТА */}
+
+    <div className="input-group">
+
+      <label className="input-label">
+        ✨ Чистота
+      </label>
+
+      <select
+        className="input"
+        value={clarity}
+        onChange={(e) =>
+          setClarity(e.target.value)
+        }
+      >
+
+        <option value="IF">
+          IF
+        </option>
+
+        <option value="VVS1">
+          VVS1
+        </option>
+
+        <option value="VS1">
+          VS1
+        </option>
+
+        <option value="SI1">
+          SI1
+        </option>
+
+      </select>
+
+    </div>
+
+    {/* КОЛІР */}
+
+    <div className="input-group">
+
+      <label className="input-label">
+        🎨 Колір
+      </label>
+
+      <select
+        className="input"
+        value={color}
+        onChange={(e) =>
+          setColor(e.target.value)
+        }
+      >
+
+        <option value="D">
+          D
+        </option>
+
+        <option value="F">
+          F
+        </option>
+
+        <option value="G">
+          G
+        </option>
+
+        <option value="H">
+          H
+        </option>
+
+      </select>
+
+    </div>
+
+    {/* INFO */}
+
+    <div className="diamond-info">
+
+      <span>
+        💠 Онлайн оцінка є попередньою
+      </span>
+
+    </div>
+
   </>
 )}
-
 </div>
 
             {/* RIGHT */}
@@ -336,11 +488,23 @@ const GOLD_PRICES = {
           Отримати гроші
         </a>
 
-        <p className="trust">
-          Без перевірок • Відповідь за 5 хв
-        </p>
+        <div className="mini-trust">
 
-        <p style={{ fontSize: "12px", color: "#94a3b8" }}>
+  <span>
+    🔒 Безпечно
+  </span>
+
+  <span>
+    ⚡ Швидко
+  </span>
+
+  <span>
+    ✔ Без перевірок
+  </span>
+
+</div>
+
+        <p className="trust">
           Кінцеву оцінку надає експерт-оцінщик
         </p>
       </>

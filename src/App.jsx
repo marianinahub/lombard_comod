@@ -12,39 +12,58 @@ import Footer from "./components/footer/Footer";
 import Shop from "./components/shop/Shop";
 import ProductPage from "./components/pages/ProductPage";
 import AddProduct from "./components/shop/AddProduct";
+import ScrollTop from "./components/scrollTop/ScrollTop";
 
 function Home() {
-  return (
-    <main>
-      <Hero />
-      <div style={{ height: "40px" }} />
 
-      <Calculator />
-      <div style={{ height: "40px" }} />
+  return (
+
+    <main>
+
+      {/* HERO */}
+
+      <Hero />
+
+      {/* SERVICES */}
 
       <Services />
-      <div style={{ height: "40px" }} />
 
-      <Shop />
-      <div style={{ height: "40px" }} />
+      {/* CALCULATOR */}
+
+      <Calculator />
+
+      {/* ADVANTAGES */}
 
       <Advantages />
-      <div style={{ height: "40px" }} />
+
+      {/* SHOP */}
+
+      <Shop />
+
+      {/* ABOUT */}
 
       <About />
-      <div style={{ height: "40px" }} />
+
+      {/* REVIEWS */}
 
       <Reviews />
-      <div style={{ height: "40px" }} />
+
+      {/* CONTACT */}
 
       <Contact />
+
     </main>
+
   );
+
 }
 
 export default function App() {
+
   return (
+
     <>
+
       <Header />
 
       <Routes>
@@ -67,6 +86,11 @@ export default function App() {
       </Routes>
 
       <Footer />
+
+      <ScrollTop />
+
     </>
+
   );
+
 }

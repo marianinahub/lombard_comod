@@ -1,114 +1,289 @@
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useState
+} from "react";
+
 import "./about.css";
+
 import kvitna from "../../assets/kvitna.jpg";
 import zbaraz from "../../assets/zbaraz.jpg";
 import pidvolochisk from "../../assets/pidvolochisk.jpg";
 
 export default function About() {
-  const branches = [
-  { name: "Відділення м.Тернопіль, вул 15 квітня 9", img: kvitna },
-  { name: "Відділення м.Збараж, м-н І.Франка,8", img: zbaraz },
-  { name: "Відділення м.Підволочиськ, вул Шевченка, 4а", img: pidvolochisk },
-];
 
- const [activeImage, setActiveImage] = useState(kvitna);
+  const branches = [
+    {
+      name:
+        "м. Тернопіль, вул. 15 Квітня, 9",
+
+      img: kvitna
+    },
+
+    {
+      name:
+        "м. Збараж, м-н І. Франка, 8",
+
+      img: zbaraz
+    },
+
+    {
+      name:
+        "м. Підволочиськ, вул. Шевченка, 4а",
+
+      img: pidvolochisk
+    },
+  ];
+
+  const [activeImage, setActiveImage] =
+    useState(kvitna);
 
   useEffect(() => {
-    const el = document.querySelector(".about");
+
+    const el =
+      document.querySelector(".about");
+
     if (!el) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add("show");
-        }
-      },
-      { threshold: 0.2 }
-    );
+    const observer =
+      new IntersectionObserver(
+
+        ([entry]) => {
+
+          if (entry.isIntersecting) {
+            el.classList.add("show");
+          }
+
+        },
+
+        { threshold: 0.2 }
+
+      );
 
     observer.observe(el);
+
   }, []);
 
   return (
-    <section id="about" className="about">
+
+    <section
+      id="about"
+      className="about section"
+    >
+
       <div className="container">
+
+        {/* HEADER */}
+
+        <div className="about-header fade-in">
+
+          <span className="about-label">
+            Про компанію
+          </span>
+
+          <h2 className="about-heading">
+
+            Надійний
+            <span>
+              фінансовий партнер
+            </span>
+
+          </h2>
+
+          <p className="about-subtitle">
+
+            Сучасний ломбард із
+            чесною оцінкою, швидким
+            оформленням та повною
+            конфіденційністю.
+
+          </p>
+
+        </div>
+
+        {/* MAIN */}
 
         <div className="about-inner">
 
-          {/* 🔥 ГОЛОВНЕ ФОТО */}
-          <div className="about-image">
-            <img src={activeImage} alt="Ломбард Комод" />
+          {/* IMAGE */}
+
+          <div className="about-image-wrap">
+
+            <div className="about-image-card">
+
+              <img
+                src={activeImage}
+                alt="Ломбард Комод"
+                className="about-image"
+              />
+
+              {/* FLOAT */}
+
+              <div className="about-floating">
+
+                <strong>
+                  5 хв
+                </strong>
+
+                <span>
+                  середній час оцінки
+                </span>
+
+              </div>
+
+            </div>
+
           </div>
 
-          {/* TEXT */}
+          {/* CONTENT */}
+
           <div className="about-card">
-            <span className="about-badge">Про компанію</span>
 
-            <h2 className="about-title">
-              Надійний фінансовий партнер
-            </h2>
+            <div className="about-badges">
 
-            <p className="about-lead">
-              Отримайте гроші під заставу за 5 хвилин — без бюрократії
-            </p>
+              <span>
+                ⚡ Швидко
+              </span>
+
+              <span>
+                💰 Вигідно
+              </span>
+
+              <span>
+                🔒 Безпечно
+              </span>
+
+              <span>
+                ✔ Чесно
+              </span>
+
+            </div>
+
+            <h3 className="about-title">
+              Гроші під заставу
+              без бюрократії
+            </h3>
 
             <p className="about-text">
-              Ломбард «Комод» — сучасний сервіс кредитування з чесною оцінкою,
-              швидким оформленням та повною конфіденційністю.
+
+              Отримайте кошти під
+              заставу техніки, золота,
+              срібла, авто та інших
+              цінних речей лише за
+              кілька хвилин.
+
             </p>
 
-            <div className="about-features">
-              <span>⚡ Швидко</span>
-              <span>💰 Вигідно</span>
-              <span>🔒 Безпечно</span>
-              <span>📊 Чесно</span>
-            </div>
+            {/* STATS */}
 
             <div className="about-stats">
-              <div className="stat">
-                <span>5 хв</span>
-                <p>Оцінка</p>
+
+              <div className="stat-card">
+
+                <strong>
+                  100%
+                </strong>
+
+                <span>
+                  конфіденційність
+                </span>
+
               </div>
-              <div className="stat">
-                <span>0%</span>
-                <p>Бюрократії</p>
+
+              <div className="stat-card">
+
+                <strong>
+                  0%
+                </strong>
+
+                <span>
+                  прихованих комісій
+                </span>
+
               </div>
-              <div className="stat">
-                <span>100%</span>
-                <p>Надійність</p>
+
+              <div className="stat-card">
+
+                <strong>
+                  24/7
+                </strong>
+
+                <span>
+                  онлайн оцінка
+                </span>
+
               </div>
+
             </div>
 
-            <a href="#calculator" className="btn btn-primary about-btn">
+            {/* BUTTON */}
+
+            <a
+              href="#calculator"
+              className="about-btn"
+            >
               Отримати гроші
             </a>
+
           </div>
 
         </div>
 
-        {/* 🔥 ВІДДІЛЕННЯ */}
+        {/* BRANCHES */}
+
         <div className="about-branches">
-          <h3 className="branches-title">Наші відділення</h3>
+
+          <div className="branches-header">
+
+            <span className="branches-label">
+              Наші відділення
+            </span>
+
+            <h3 className="branches-title">
+              Працюємо по Україні
+            </h3>
+
+          </div>
 
           <div className="branches-grid">
+
             {branches.map((b, i) => (
+
               <div
                 key={i}
                 className={`branch-card ${
-                  activeImage === b.img ? "active" : ""
+                  activeImage === b.img
+                    ? "active"
+                    : ""
                 }`}
-                onClick={() => setActiveImage(b.img)}
+                onClick={() =>
+                  setActiveImage(b.img)
+                }
               >
-                <img src={b.img} alt={b.name} />
+
+                <img
+                  src={b.img}
+                  alt={b.name}
+                />
+
                 <div className="branch-overlay">
-                  <span>{b.name}</span>
+
+                  <span>
+                    {b.name}
+                  </span>
+
                 </div>
+
               </div>
+
             ))}
+
           </div>
+
         </div>
 
       </div>
+
     </section>
+
   );
 }

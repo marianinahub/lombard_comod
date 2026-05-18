@@ -1,619 +1,452 @@
-/* ===== SECTION ===== */
+/* SECTION */
 .contact {
   position: relative;
-  padding: 120px 0;
+
   overflow: hidden;
-  font-family: system-ui, sans-serif;
 }
 
-/* ===== BACKGROUND MAP ===== */
-.contact-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.contact-bg::after {
+/* BG */
+.contact::before {
   content: "";
+
   position: absolute;
-  inset: 0;
 
-  background: linear-gradient(
-    120deg,
-    rgba(0,0,0,0.75),
-    rgba(0,0,0,0.35)
-  );
-}
+  top: -200px;
+  left: -200px;
 
-/* ===== MAIN GRID ===== */
-.contact-inner {
-  position: relative;
-  z-index: 2;
+  width: 500px;
+  height: 500px;
 
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-
-  display: grid;
-  grid-template-columns: 1fr 420px;
-  gap: 60px;
-  align-items: center;
-}
-
-/* ===== LEFT ===== */
-.contact-left h2 {
-  font-size: 42px;
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 16px;
-}
-
-.contact-left p {
-  color: #cbd5f5;
-  margin-bottom: 24px;
-  font-size: 16px;
-}
-
-/* ===== BENEFITS ===== */
-.contact-benefits {
-  display: flex;
-  gap: 20px;
-  color: #fff;
-  font-size: 14px;
-  margin-bottom: 16px;
-}
-
-.contact-benefits div {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* ===== WORKTIME ===== */
-.contact-worktime {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-
-  padding: 12px 16px;
-  border-radius: 12px;
-
-  backdrop-filter: blur(12px);
-  background: rgba(255,255,255,0.08);
-  color: #fff;
-  width: fit-content;
-}
-
-.contact-worktime.open {
-  border: 1px solid rgba(34,197,94,0.5);
-}
-
-.contact-worktime.closed {
-  border: 1px solid rgba(239,68,68,0.5);
-}
-
-.work-main {
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.work-sub {
-  font-size: 12px;
-  color: #cbd5f5;
-}
-
-/* ===== FORM CARD ===== */
-.contact-card {
-  background: rgba(255,255,255,0.08);
-  backdrop-filter: blur(20px);
-
-  padding: 30px;
-  border-radius: 20px;
-
-  box-shadow: 0 25px 80px rgba(0,0,0,0.4);
-
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-
-  transition: 0.3s;
-}
-
-.contact-card:hover {
-  transform: translateY(-4px);
-}
-
-/* ===== TITLE ===== */
-.contact-card h3 {
-  color: #fff;
-  font-size: 22px;
-  margin-bottom: 10px;
-}
-
-/* ===== INPUT ===== */
-.contact-card input {
-  padding: 14px;
-  border-radius: 10px;
-  border: none;
-
-  background: rgba(255,255,255,0.15);
-  color: #fff;
-  font-size: 14px;
-
-  outline: none;
-  transition: 0.25s;
-}
-
-.contact-card input:focus {
-  background: rgba(255,255,255,0.25);
-}
-
-/* ===== BUTTON ===== */
-.contact-card button {
-  margin-top: 10px;
-  padding: 14px;
-
-  border: none;
-  border-radius: 10px;
-
-  background: linear-gradient(135deg, #0b5ed7, #2563eb);
-  color: #fff;
-  font-weight: 600;
-
-  cursor: pointer;
-  transition: 0.25s;
-}
-
-.contact-card button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px rgba(37,99,235,0.4);
-}
-
-.contact-card button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* ===== HINT ===== */
-.contact-hint {
-  font-size: 12px;
-  color: rgba(255,255,255,0.7);
-  text-align: center;
-}
-
-/* ===== MAP ===== */
-.map {
-  height: 100%;
-  width: 100%;
-}
-
-/* ===== TOAST ===== */
-.toast {
-  position: fixed;
-  bottom: 30px;
-  left: 50%;
-  transform: translateX(-50%);
-
-  background: #0b5ed7;
-  color: #fff;
-
-  padding: 14px 24px;
-  border-radius: 10px;
-
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-
-  animation: fadeUp 0.3s ease;
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 20px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
-}
-
-/* ========================= */
-/* 📱 MOBILE */
-/* ========================= */
-@media (max-width: 768px) {
-
-  .contact {
-    padding: 70px 0;
-  }
-
-  /* 🔥 прибираємо overlay */
-  .contact-bg {
-    position: relative;
-    height: 240px;
-  }
-
-  .contact-bg::after {
-    display: none;
-  }
-
-  /* 🔥 вертикальний layout */
-  .contact-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  /* порядок */
-  .contact-left { order: 1; }
-  .contact-card { order: 2; }
-  .contact-bg { order: 3; }
-
-  /* ===== TEXT ===== */
-  .contact-left h2 {
-    font-size: 26px;
-  }
-
-  /* ===== FORM ===== */
-  .contact-card {
-    background: rgba(0,0,0,0.65);
-    backdrop-filter: blur(16px);
-
-    padding: 20px;
-    border-radius: 16px;
-
-    width: 100%;
-  }
-
-  .contact-card input {
-    background: rgba(255,255,255,0.12);
-  }
-
-  /* ===== MAP ===== */
-  .map {
-    height: 240px;
-  }
-
-  /* 🔥 повітря */
-  .contact-inner {
-    gap: 28px;
-  }
-
-}
-
-/* ===== FORM POSITION FIX ===== */
-.contact-card {
-  position: relative;
-  z-index: 3;
-
-  background: rgba(255,255,255,0.1);
-  backdrop-filter: blur(18px);
-
-  padding: 30px;
-  border-radius: 20px;
-
-  box-shadow: 0 30px 80px rgba(0,0,0,0.5);
-
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-
-  transform: translateY(-40px); /* 🔥 піднімаємо над картою */
-}
-
-/* легкий glow */
-.contact-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 20px;
-
-  background: linear-gradient(
-    120deg,
-    rgba(255,255,255,0.15),
-    transparent
-  );
-
-  pointer-events: none;
-}
-
-@media (max-width: 768px) {
-
-  .contact-card {
-    transform: translateY(-60px); /* 🔥 накладається на карту */
-    margin-bottom: -40px;
-
-    background: rgba(0,0,0,0.65);
-    backdrop-filter: blur(14px);
-  }
-
-  .contact-bg {
-    height: 260px;
-  }
-
-}
-
-.contact-worktime {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  padding: 12px 16px;
-  border-radius: 14px;
-
-  backdrop-filter: blur(14px);
-  background: rgba(255,255,255,0.08);
-
-  color: #fff;
-  width: fit-content;
-
-  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-}
-
-.contact-worktime svg {
-  font-size: 18px;
-}
-
-/* СТАНИ */
-.contact-worktime.open {
-  border: 1px solid rgba(34,197,94,0.6);
-}
-
-.contact-worktime.closed {
-  border: 1px solid rgba(239,68,68,0.6);
-}
-
-/* текст */
-.work-main {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.work-sub {
-  font-size: 12px;
-  color: #cbd5f5;
-}
-
-/* 🔥 маленький індикатор */
-.contact-worktime::after {
-  content: "";
-  width: 8px;
-  height: 8px;
   border-radius: 50%;
+
+  background:
+    rgba(37,99,235,0.06);
+
+  filter: blur(80px);
 }
 
-.contact-worktime.open::after {
-  background: #22c55e;
-  box-shadow: 0 0 10px #22c55e;
+/* HEADER */
+.contact-header {
+  text-align: center;
+
+  margin-bottom: 60px;
 }
 
-.contact-worktime.closed::after {
-  background: #ef4444;
+/* LABEL */
+.contact-label {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding:
+    12px 20px;
+
+  border-radius: 999px;
+
+  margin-bottom: 24px;
+
+  background:
+    rgba(37,99,235,0.08);
+
+  color: #2563eb;
+
+  font-size: 14px;
+
+  font-weight: 700;
 }
 
-.contact {
-  position: relative;
-  padding: 120px 0;
+/* TITLE */
+.contact-heading {
+  font-size:
+    clamp(44px,6vw,72px);
+
+  line-height: 0.95;
+
+  font-weight: 900;
+
+  letter-spacing: -3px;
+
+  color: #061437;
+
+  margin-bottom: 22px;
+}
+
+.contact-heading span {
+  display: block;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #06b6d4
+    );
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+/* SUBTITLE */
+.contact-subtitle {
+  max-width: 720px;
+
+  margin: 0 auto;
+
+  font-size: 18px;
+
+  line-height: 1.8;
+
+  color: #64748b;
+}
+
+/* GRID */
+.contact-grid {
+  display: grid;
+
+  grid-template-columns:
+    1.2fr 420px;
+
+  gap: 28px;
+
+  align-items: start;
+}
+
+/* MAP */
+.contact-map {
+  border-radius: 40px;
+
   overflow: hidden;
 }
 
-/* карта фон */
-.contact-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.contact-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.5);
-}
-
-/* контент */
-.contact-inner {
-  position: relative;
-  z-index: 3;
-
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
-
+/* SIDE */
+.contact-side {
   display: flex;
-  justify-content: flex-end;
-}
 
-/* колонка */
-.contact-form-wrap {
-  display: flex;
   flex-direction: column;
-  gap: 12px;
+
+  gap: 22px;
 }
 
-/* графік */
-.contact-worktime {
+/* STATUS */
+.contact-status {
   display: flex;
-  gap: 10px;
+
   align-items: center;
 
-  padding: 10px 14px;
-  border-radius: 12px;
-
-  background: rgba(255,255,255,0.1);
-  color: #fff;
-}
-
-.contact-worktime.open {
-  border-left: 3px solid #22c55e;
-}
-
-.contact-worktime.closed {
-  border-left: 3px solid #ef4444;
-}
-
-/* форма */
-.contact-card {
-  background: rgba(255,255,255,0.1);
-  backdrop-filter: blur(16px);
+  gap: 18px;
 
   padding: 24px;
-  border-radius: 16px;
+
+  border-radius: 32px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.92),
+      rgba(248,250,252,0.82)
+    );
+
+  backdrop-filter: blur(18px);
+
+  border:
+    1px solid rgba(255,255,255,0.7);
+
+  box-shadow:
+    0 20px 50px rgba(15,23,42,0.06);
+}
+
+/* ICON */
+.status-icon {
+  width: 64px;
+  height: 64px;
+
+  border-radius: 22px;
 
   display: flex;
-  flex-direction: column;
-  gap: 12px;
 
-  width: 320px;
-}
-
-.contact-card input {
-  padding: 12px;
-  border-radius: 8px;
-  border: none;
-  background: rgba(255,255,255,0.15);
-  color: #fff;
-}
-
-.contact-card button {
-  padding: 12px;
-  border-radius: 8px;
-  border: none;
-  background: #0b5ed7;
-  color: #fff;
-  cursor: pointer;
-}
-
-/* toast */
-.toast {
-  position: fixed;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #0b5ed7;
-  color: #fff;
-  padding: 10px 20px;
-  border-radius: 8px;
-}
-
-/* мобілка */
-@media (max-width: 768px) {
-
-  .contact {
-    padding: 0;
-  }
-
-  .contact-inner {
-    justify-content: center;
-    padding: 20px;
-  }
-
-  .contact-card {
-    width: 100%;
-  }
-}
-
-.contact-form-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-
-  width: 100%;
-  max-width: 340px; /* 🔥 обмеження */
-}
-
-.contact-card {
-  width: 100%; /* 🔥 замість 320px */
-}
-
-.contact-worktime {
-  width: 100%;
-  box-sizing: border-box;
-
-  display: flex;
-  gap: 10px;
   align-items: center;
 
-  padding: 10px 14px;
-  border-radius: 12px;
+  justify-content: center;
 
-  background: rgba(255,255,255,0.1);
+  font-size: 24px;
+
+  background:
+    rgba(37,99,235,0.08);
+
+  color: #2563eb;
 }
 
-.contact-worktime,
+/* TITLE */
+.status-title {
+  font-size: 22px;
+
+  font-weight: 800;
+
+  color: #061437;
+
+  margin-bottom: 6px;
+}
+
+/* TIME */
+.status-time {
+  font-size: 15px;
+
+  color: #64748b;
+}
+
+/* CARD */
 .contact-card {
-  flex-shrink: 0;
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 38px;
+
+  border-radius: 40px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,0.92),
+      rgba(248,250,252,0.82)
+    );
+
+  backdrop-filter: blur(18px);
+
+  border:
+    1px solid rgba(255,255,255,0.7);
+
+  box-shadow:
+    0 30px 70px rgba(15,23,42,0.08);
 }
 
-@media (max-width: 768px) {
+/* GLOW */
+.contact-card-glow {
+  position: absolute;
 
-  .contact-form-wrap {
-    max-width: 100%;
-  }
+  top: -100px;
+  right: -100px;
 
+  width: 220px;
+  height: 220px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(37,99,235,0.08);
+
+  filter: blur(30px);
 }
 
-.contact-title {
-  color: #fff;
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
+/* BADGE */
+.form-badge {
+  display: inline-flex;
 
-.contact-desc {
-  color: rgba(255,255,255,0.7);
+  padding:
+    10px 18px;
+
+  border-radius: 999px;
+
+  margin-bottom: 22px;
+
+  background:
+    rgba(37,99,235,0.08);
+
+  color: #2563eb;
+
   font-size: 13px;
+
+  font-weight: 700;
+}
+
+/* TITLE */
+.contact-title {
+  font-size: 42px;
+
+  line-height: 1.05;
+
+  font-weight: 900;
+
+  color: #061437;
+
+  margin-bottom: 16px;
+}
+
+/* DESC */
+.contact-desc {
+  font-size: 16px;
+
+  line-height: 1.8;
+
+  color: #64748b;
+
+  margin-bottom: 28px;
+}
+
+/* INPUT GROUP */
+.input-group {
+  margin-bottom: 18px;
+}
+
+.input-group label {
+  display: block;
+
   margin-bottom: 10px;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  color: #061437;
 }
 
-.contact-card {
-  margin-top: 30px;
+/* INPUT */
+.input-group input {
+  width: 100%;
+
+  height: 60px;
+
+  border: none;
+
+  border-radius: 20px;
+
+  padding:
+    0 18px;
+
+  background: white;
+
+  font-size: 15px;
+
+  transition: 0.3s ease;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(15,23,42,0.05);
+}
+
+.input-group input:focus {
+  outline: none;
+
+  box-shadow:
+    0 0 0 4px rgba(37,99,235,0.08);
+}
+
+/* FEATURES */
+.contact-features {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin:
+    26px 0;
+}
+
+.contact-features span {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding:
+    10px 16px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(37,99,235,0.08);
+
+  color: #2563eb;
+
+  font-size: 13px;
+
+  font-weight: 700;
+}
+
+/* BTN */
+.contact-btn {
+  width: 100%;
+
+  height: 62px;
+
+  border: none;
+
+  border-radius: 24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #1d4ed8
+    );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition: 0.35s ease;
+
+  box-shadow:
+    0 20px 45px rgba(37,99,235,0.28);
+}
+
+.contact-btn:hover {
+  transform:
+    translateY(-3px);
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+
+  bottom: 30px;
+  right: 30px;
+
+  padding:
+    16px 24px;
+
+  border-radius: 20px;
+
+  background:
+    #061437;
+
+  color: white;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  z-index: 999;
+}
+
+/* MOBILE */
+@media (max-width: 992px) {
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
 }
 
 @media (max-width: 768px) {
 
-  /* 🔥 карта стає звичайним блоком */
-  .contact-bg {
-    position: relative;
-    height: 260px;
-  }
-
-  /* затемнення прибираємо */
-  .contact-bg::after {
-    display: none;
-  }
-
-  /* 🔥 нормальний flow */
-  .contact-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  /* порядок блоків */
-  .contact-form-wrap {
-    order: 1;
-  }
-
-  .contact-bg {
-    order: 2;
-  }
-
-  /* ❌ прибираємо накладання форми */
   .contact-card {
-    margin-top: 0;
+    padding: 30px;
   }
 
-}
-
-@media (max-width: 768px) {
-
-  .contact-card {
-    background: rgba(0, 0, 0, 0.75);
-    border: 1px solid rgba(255,255,255,0.08);
+  .contact-title {
+    font-size: 34px;
   }
 
-  .contact-worktime {
-    background: rgba(0, 0, 0, 0.65);
-    border: 1px solid rgba(255,255,255,0.08);
+  .contact-heading {
+    letter-spacing: -2px;
   }
 
 }

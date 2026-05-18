@@ -58,13 +58,17 @@ export default function Shop() {
 
       <div className="container">
 
-        <h2 className="title fade-in">
-          Магазин
-        </h2>
+        <div className="shop-header fade-in">
 
-        <p className="about-lead">
-          Комісійний магазин, де ви можете знайти широкий вибір товарів за вигідними цінами.
-        </p>
+  <span className="shop-label">
+    Магазин Комод
+  </span>
+
+<p className="shop-subtitle">
+  Техніка, смартфони, золото, срібло та інші перевірені товари
+  з гарантією якості та швидкою відправкою по Україні.
+</p>
+</div>
 
         <Filters
           search={search}
@@ -107,9 +111,16 @@ export default function Shop() {
     </span>
 
     <span className="card-badge blue">
-      {p.category}
-    </span>
 
+  {p.category === "tech"
+    ? "Техніка"
+    : p.category === "gold"
+    ? "Золото"
+    : p.category === "silver"
+    ? "Срібло"
+    : p.category}
+
+</span>
   </div>
 
   {/* IMAGE */}

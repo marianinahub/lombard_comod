@@ -31,5 +31,16 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: dist/
-          server-dir: /home4/lombard9/public_html/
+          server-dir: /
           dangerous-clean-slate: false
+
+      - name: Verify production deployment
+        shell: bash
+        run: |
+          expected_asset=$(grep -oE 'assets/index-[A-Za-z0-9_-]+\.js' dist/index.html | head -n 1)
+          live_html=$(curl --fail --silent --show-error --retry 3 \
+            -H 'Cache-Control: no-cache' \
+            "https://lombard-komod.te.ua/?deploy=${GITHUB_SHA}")
+          echo "Expected asset: ${expected_asset}"
+          echo "Live asset: $(printf '%s' "${live_html}" | grep -oE 'assets/index-[A-Za-z0-9_-]+\.js' | head -n 1)"
+          printf '%s' "${live_html}" | grep -Fq "${expected_asset}"

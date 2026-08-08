@@ -24,13 +24,12 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Deploy to cPanel via SSH
-        uses: appleboy/scp-action@v1
+      - name: Deploy to cPanel via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          password: ${{ secrets.SSH_PASSWORD }}
-          source: "dist/*"
-          target: "/home4/lombard9/public_html/"
-          strip_components: 1
-          overwrite: true
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: dist/
+          server-dir: /home4/lombard9/public_html/
+          dangerous-clean-slate: false

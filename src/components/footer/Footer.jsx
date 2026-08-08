@@ -1,217 +1,51 @@
+import { ArrowRight, Clock3, CreditCard, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import logo from "/src/assets/logo.svg";
+import { branches } from "../data/branches";
 import "./footer.css";
 
-import logo from "/src/assets/logo.svg";
-
-import {
-  FaPhone,
-  FaTelegram,
-  FaClock,
-  FaViber,
-  FaInstagram,
-  FaFacebookF,
-  FaShieldAlt,
-  FaBolt
-} from "react-icons/fa";
-
 export default function Footer() {
-
   return (
-
     <footer className="footer">
-
-      {/* GLOW */}
-
-      <div className="footer-glow"></div>
-
       <div className="container">
-
-        {/* TOP */}
-
-        <div className="footer-top">
-
-          {/* BRAND */}
-
-          <div className="footer-brand">
-
-            <a
-              href="#home"
-              className="footer-logo"
-            >
-
-              <img
-                src={logo}
-                alt="КОМОД"
-              />
-
-            </a>
-
-            <p className="footer-text">
-
-              Сучасний ломбард із
-              чесною оцінкою,
-              швидким оформленням
-              та безпечними умовами.
-
-            </p>
-
-            {/* BADGES */}
-
-            <div className="footer-badges">
-
-              <span>
-                <FaBolt />
-                Швидко
-              </span>
-
-              <span>
-                <FaShieldAlt />
-                Безпечно
-              </span>
-
-            </div>
-
-          </div>
-
-          {/* NAV */}
-
-          <div className="footer-column">
-
-            <span className="footer-title">
-              Навігація
-            </span>
-
-            <div className="footer-links">
-
-              <a href="#services">
-                Послуги
-              </a>
-
-              <a href="#about">
-                Про нас
-              </a>
-
-              <a href="#calculator">
-                Калькулятор
-              </a>
-
-              <a href="#shop">
-                Магазин
-              </a>
-
-              <a href="#contact">
-                Контакти
-              </a>
-
-            </div>
-
-          </div>
-
-          {/* CONTACT */}
-
-          <div className="footer-column">
-
-            <span className="footer-title">
-              Контакти
-            </span>
-
-            <div className="footer-contacts">
-
-              <a
-                href="tel:+380636121217"
-                className="footer-contact"
-              >
-
-                <FaPhone />
-
-                <span>
-                  +380 63 612 12 17
-                </span>
-
-              </a>
-
-              <div className="footer-contact">
-
-                <FaClock />
-
-                <span>
-                  Щодня 09:00–19:00
-                </span>
-
-              </div>
-
-            </div>
-
-          </div>
-
-          {/* SOCIALS */}
-
-          <div className="footer-column">
-
-            <span className="footer-title">
-              Соцмережі
-            </span>
-
-            <div className="footer-socials">
-
-              <a
-                href="viber://chat?number=%2B380962697569"
-                data-name="Viber"
-              >
-                <FaViber />
-              </a>
-
-              <a
-                href="https://t.me/mariianina"
-                target="_blank"
-                rel="noreferrer"
-                data-name="Telegram"
-              >
-                <FaTelegram />
-              </a>
-
-              <a
-                href="https://instagram.com/"
-                target="_blank"
-                rel="noreferrer"
-                data-name="Instagram"
-              >
-                <FaInstagram />
-              </a>
-
-              <a
-                href="https://facebook.com/"
-                target="_blank"
-                rel="noreferrer"
-                data-name="Facebook"
-              >
-                <FaFacebookF />
-              </a>
-
-            </div>
-
-          </div>
-
+        <div className="footer-cta">
+          <div><span className="footer-cta-icon"><ShieldCheck size={26} /></span><span><strong>Потрібна швидка оцінка?</strong><small>Розрахуйте орієнтовну суму онлайн</small></span></div>
+          <a href="#calculator">Перейти до калькулятора <ArrowRight size={18} /></a>
         </div>
 
-        {/* BOTTOM */}
+        <div className="footer-main">
+          <div className="footer-brand">
+            <a href="#home" className="footer-logo"><img src={logo} alt="Ломбард Комод" /></a>
+            <p>Чесна оцінка, зрозумілі умови та швидке оформлення у п’яти відділеннях Тернопільської області.</p>
+            <div className="footer-status"><span /><strong>Працюємо щодня</strong><small>09:00–19:00</small></div>
+          </div>
+
+          <nav className="footer-column" aria-label="Навігація у футері">
+            <strong className="footer-title">Навігація</strong>
+            <div className="footer-links"><a href="#calculator">Калькулятор</a><a href="#shop">Магазин</a><a href="#services">Послуги</a><a href="#about">Про компанію</a><a href="#contact">Контакти</a></div>
+          </nav>
+
+          <div className="footer-column">
+            <strong className="footer-title">Зв’язатися</strong>
+            <div className="footer-contact-list">
+              <a href="tel:+380636121217"><Phone size={18} /><span><small>Телефон</small><strong>+38 063 612 12 17</strong></span></a>
+              <a href="https://t.me/+380636121217" target="_blank" rel="noreferrer"><MessageCircle size={18} /><span><small>Telegram</small><strong>063 612 12 17</strong></span></a>
+              <a href="https://web.pawnexpert.com.ua:8011/#/pay/0179170615" target="_blank" rel="noreferrer"><CreditCard size={18} /><span><small>Онлайн</small><strong>Оплата договору</strong></span></a>
+            </div>
+          </div>
+
+          <div className="footer-column footer-branches">
+            <div className="footer-title-row"><strong className="footer-title">Наші відділення</strong><span>{branches.length}</span></div>
+            <div className="footer-branch-list">
+              {branches.map((branch) => <a href="#contact" key={`${branch.city}-${branch.address}`}><MapPin size={14} /><span><strong>{branch.city}</strong><small>{branch.address}</small></span></a>)}
+            </div>
+          </div>
+        </div>
 
         <div className="footer-bottom">
-
-          <span>
-            © {new Date().getFullYear()}
-            Ломбард «Комод».
-            Всі права захищені.
-          </span>
-
-          <span>
-            Made with ❤️ in Ukraine
-          </span>
-
+          <span>© {new Date().getFullYear()} Ломбард «Комод». Усі права захищені.</span>
+          <span><Clock3 size={14} /> Остаточну оцінку та умови підтверджує спеціаліст.</span>
         </div>
-
       </div>
-
     </footer>
-
   );
 }

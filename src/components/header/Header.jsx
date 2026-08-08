@@ -1,389 +1,83 @@
+import { useEffect, useRef, useState } from "react";
+import { CreditCard, Menu, Phone, X } from "lucide-react";
+import logo from "/src/assets/logo.svg";
 import "./header.css";
 
-import logo from "/src/assets/logo.svg";
-
-import {
-  useState,
-  useEffect,
-  useRef
-} from "react";
-
-import {
-  FiPhone
-} from "react-icons/fi";
-
-import {
-  FaBolt
-} from "react-icons/fa";
+const links = [
+  { id: "calculator", label: "Калькулятор" },
+  { id: "shop", label: "Магазин" },
+  { id: "services", label: "Послуги" },
+  { id: "about", label: "Про компанію" },
+  { id: "reviews", label: "Відгуки" },
+  { id: "contact", label: "Контакти" }
+];
 
 export default function Header() {
-
-  const [scrolled, setScrolled] =
-    useState(false);
-
-  const [open, setOpen] =
-    useState(false);
-
-  const [active, setActive] =
-    useState("");
-
-  const [hide, setHide] =
-    useState(false);
-
-  const lastScroll =
-    useRef(0);
-
-  /* BODY LOCK */
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const [hide, setHide] = useState(false);
+  const lastScroll = useRef(0);
 
   useEffect(() => {
-
-    document.body.style.overflow =
-      open ? "hidden" : "auto";
-
+    document.body.style.overflow = open ? "hidden" : "auto";
+    return () => { document.body.style.overflow = "auto"; };
   }, [open]);
 
-  /* SCROLL */
-
   useEffect(() => {
-
     const handleScroll = () => {
-
-      const current =
-        window.scrollY;
-
+      const current = window.scrollY;
       setScrolled(current > 10);
+      setHide(current > lastScroll.current && current > 120);
+      lastScroll.current = current;
 
-      if (
-        current >
-          lastScroll.current &&
-        current > 80
-      ) {
-
-        setHide(true);
-
-      } else {
-
-        setHide(false);
-
+      for (const { id } of links) {
+        const element = document.getElementById(id);
+        if (!element) continue;
+        const top = element.offsetTop - 130;
+        if (current >= top && current < top + element.offsetHeight) setActive(id);
       }
-
-      lastScroll.current =
-        current;
-
-      const sections = [
-        "services",
-        "calculator",
-        "shop",
-        "about",
-        "contact"
-      ];
-
-      sections.forEach((id) => {
-
-        const el =
-          document.getElementById(id);
-
-        if (el) {
-
-          const top =
-            el.offsetTop - 120;
-
-          const bottom =
-            top + el.offsetHeight;
-
-          if (
-            current >= top &&
-            current < bottom
-          ) {
-
-            setActive(id);
-
-          }
-
-        }
-
-      });
-
     };
-
     handleScroll();
-
-    window.addEventListener(
-      "scroll",
-      handleScroll
-    );
-
-    return () =>
-      window.removeEventListener(
-        "scroll",
-        handleScroll
-      );
-
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const handleClick = () =>
-    setOpen(false);
+  const closeMenu = () => setOpen(false);
+  const sectionHref = (id) => `/#${id}`;
 
   return (
-
     <>
-
-      {/* HEADER */}
-
-      <header
-        className={`header ${
-          scrolled
-            ? "scrolled"
-            : ""
-        } ${
-          hide
-            ? "hide"
-            : ""
-        }`}
-      >
-
+      <header className={`header ${scrolled ? "scrolled" : ""} ${hide ? "hide" : ""}`}>
         <div className="container header-inner">
+          <a href="/#home" className="logo-link" aria-label="Ломбард Комод — головна"><img src={logo} alt="Ломбард Комод" className="logo" /></a>
 
-          {/* LOGO */}
-
-          <a
-            href="/"
-            className="logo-link"
-          >
-
-            <img
-              src={logo}
-              alt="КОМОД"
-              className="logo"
-            />
-
-          </a>
-
-          {/* NAV */}
-
-          <nav className="nav">
-
-            <a
-              href="#services"
-              className={
-                active === "services"
-                  ? "active"
-                  : ""
-              }
-            >
-              Послуги
-            </a>
-
-            <a
-              href="#calculator"
-              className={
-                active === "calculator"
-                  ? "active"
-                  : ""
-              }
-            >
-              Калькулятор
-            </a>
-
-            <a
-              href="#shop"
-              className={`shop-link ${
-                active === "shop"
-                  ? "active"
-                  : ""
-              }`}
-            >
-              Магазин
-            </a>
-
-            <a
-              href="#about"
-              className={
-                active === "about"
-                  ? "active"
-                  : ""
-              }
-            >
-              Про нас
-            </a>
-
-            <a
-              href="#contact"
-              className={
-                active === "contact"
-                  ? "active"
-                  : ""
-              }
-            >
-              Контакти
-            </a>
-
+          <nav className="nav" aria-label="Основна навігація">
+            {links.map((link) => <a href={sectionHref(link.id)} className={active === link.id ? "active" : ""} key={link.id}>{link.label}</a>)}
           </nav>
 
-          {/* RIGHT */}
-
-          <div className="header-right">
-
-            {/* ACTIONS */}
-
-            <div className="header-actions">
-
-              {/* PAYMENT */}
-
-              <a
-                href="https://web.pawnexpert.com.ua:8011/#/pay/0179170615"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-glass pay-btn"
-              >
-                💳 Оплата
-              </a>
-
-              {/* CALL */}
-
-              <a
-                href="tel:+380636121217"
-                className="btn btn-call"
-              >
-
-                <FiPhone size={18} />
-
-                Дзвінок
-
-              </a>
-
-            </div>
-
+          <div className="header-actions">
+            <a href="https://web.pawnexpert.com.ua:8011/#/pay/0179170615" target="_blank" rel="noopener noreferrer" className="header-pay-link"><CreditCard size={18} /> Оплата договору</a>
+            <a href="tel:+380636121217" className="header-call-link"><Phone size={18} /> +38 063 612 12 17</a>
+            <a href={sectionHref("calculator")} className="header-estimate-link">Оцінити онлайн</a>
           </div>
 
-          {/* BURGER */}
-
-          <button
-            className={`burger ${
-              open
-                ? "open"
-                : ""
-            }`}
-            onClick={() =>
-              setOpen(!open)
-            }
-            aria-label="menu"
-          >
-
-            <span></span>
-            <span></span>
-            <span></span>
-
-          </button>
-
+          <button className={`burger ${open ? "open" : ""}`} onClick={() => setOpen((value) => !value)} aria-label={open ? "Закрити меню" : "Відкрити меню"} aria-expanded={open}>{open ? <X size={24} /> : <Menu size={24} />}</button>
         </div>
-
       </header>
 
-      {/* MOBILE MENU */}
-
-      <div
-        className={`mobile-menu ${
-          open
-            ? "active"
-            : ""
-        }`}
-      >
-
+      <div className={`mobile-menu ${open ? "active" : ""}`}>
         <div className="mobile-content">
-
-          {/* CLOSE */}
-
-          <button
-            className="close-btn"
-            onClick={() =>
-              setOpen(false)
-            }
-            aria-label="Закрити меню"
-          >
-
-            <span></span>
-            <span></span>
-
-          </button>
-
-          {/* LINKS */}
-
-          <a
-            href="#services"
-            onClick={handleClick}
-          >
-            Послуги
-          </a>
-
-          <a
-            href="#calculator"
-            onClick={handleClick}
-          >
-            Калькулятор
-          </a>
-
-          <a
-            href="#shop"
-            onClick={handleClick}
-          >
-            Магазин
-          </a>
-
-          <a
-            href="#about"
-            onClick={handleClick}
-          >
-            Про нас
-          </a>
-
-          <a
-            href="#contact"
-            onClick={handleClick}
-          >
-            Контакти
-          </a>
-
-          {/* BUTTONS */}
-
+          <div className="mobile-menu-head"><img src={logo} alt="Ломбард Комод" /><button className="close-btn" onClick={closeMenu} aria-label="Закрити меню"><X size={24} /></button></div>
+          <div className="mobile-status"><span>Працюємо щодня, 09:00–19:00</span><strong>Консультація та оцінка онлайн</strong></div>
+          {links.map((link) => <a href={sectionHref(link.id)} onClick={closeMenu} className={active === link.id ? "active" : ""} key={link.id}>{link.label}</a>)}
           <div className="mobile-buttons">
-
-            <a
-              href="#calculator"
-              className="btn btn-primary"
-              onClick={handleClick}
-            >
-              Оцінити онлайн
-            </a>
-
-            <a
-              href="https://web.pawnexpert.com.ua:8011/#/pay/0179170615"
-              className="btn btn-glass"
-              onClick={handleClick}
-            >
-              💳 Оплата
-            </a>
-
-            <a
-              href="tel:+380636121217"
-              className="btn btn-call"
-              onClick={handleClick}
-            >
-
-              <FiPhone size={18} />
-
-              Дзвінок
-
-            </a>
-
+            <a href={sectionHref("calculator")} className="btn btn-primary" onClick={closeMenu}>Оцінити онлайн</a>
+            <a href="https://web.pawnexpert.com.ua:8011/#/pay/0179170615" target="_blank" rel="noopener noreferrer" className="btn btn-glass" onClick={closeMenu}>Оплата договору</a>
+            <a href="tel:+380636121217" className="btn btn-call" onClick={closeMenu}><Phone size={18} /> Подзвонити</a>
           </div>
-
         </div>
-
       </div>
-
     </>
-
   );
-
 }

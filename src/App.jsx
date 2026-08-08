@@ -4,7 +4,6 @@ import Header from "./components/header/Header";
 import Hero from "./components/hero/Hero";
 import Services from "./components/services/Services";
 import Calculator from "./components/calculator/Calculator";
-import Advantages from "./components/advantages/Advantages";
 import About from "./components/about/About";
 import Reviews from "./components/reviews/Reviews";
 import Contact from "./components/contact/Contact";
@@ -13,6 +12,7 @@ import Shop from "./components/shop/Shop";
 import ProductPage from "./components/pages/ProductPage";
 import AddProduct from "./components/shop/AddProduct";
 import ScrollTop from "./components/scrollTop/ScrollTop";
+import "./styles/professional.css";
 
 function Home() {
 
@@ -24,21 +24,17 @@ function Home() {
 
       <Hero />
 
-      {/* SERVICES */}
-
-      <Services />
-
       {/* CALCULATOR */}
 
       <Calculator />
 
-      {/* ADVANTAGES */}
-
-      <Advantages />
-
       {/* SHOP */}
 
       <Shop />
+
+      {/* SERVICES */}
+
+      <Services />
 
       {/* ABOUT */}
 

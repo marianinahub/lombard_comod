@@ -1,156 +1,77 @@
-import heroImg from "../../assets/hero-tech.png";
-
-import {
-  ShieldCheck,
-  Zap,
-  Percent,
-  Lock,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import firstBanner from "../../assets/hero-first-banner.jpg";
+import bikeBanner from "../../assets/hero-bike-banner.jpg";
+import laptopBanner from "../../assets/hero-laptop-banner.jpg";
 
 import "./hero.css";
 
+const slides = [
+  {
+    label: "Гроші на руки",
+    href: "#calculator",
+    image: firstBanner
+  },
+  {
+    label: "Знижка на велосипеди",
+    href: "#shop",
+    image: bikeBanner
+  },
+  {
+    label: "Знижка на ноутбуки",
+    href: "#shop",
+    image: laptopBanner
+  }
+];
+
 export default function Hero() {
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) =>
+        current === slides.length - 1
+          ? 0
+          : current + 1
+      );
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
-
-    <section className="hero">
-
+    <section id="home" className="hero">
       <div className="hero-container">
-
-        <div className="hero-main">
-
-          {/* LEFT */}
-
-          <div className="hero-content">
-
-            <div className="hero-badge">
-              Ломбард • Комісійний магазин
-            </div>
-
-            <h1 className="hero-title">
-
-              КОМОД
-
-              <span>
-                НАВІТЬ БІЛЬШЕ,
-              </span>
-
-              НІЖ ОЧІКУЄШ
-
-            </h1>
-
-            <p className="hero-subtitle">
-
-              Кредит під заставу техніки та золота.
-              Швидка оцінка, чесні умови та
-              максимальна безпека.
-
-            </p>
-
-            {/* BUTTONS */}
-
-            <div className="hero-actions">
-
+        <div className="hero-slider-shell">
+          <div
+            className="hero-slider-track"
+            style={{
+              transform: `translateX(-${activeSlide * 100}%)`
+            }}
+          >
+            {slides.map((slide) => (
               <a
-                href="#calculator"
-                className="hero-btn primary"
+                href={slide.href}
+                className="hero-full-banner"
+                key={slide.label}
               >
-                Оцінити онлайн
+                <img src={slide.image} alt={slide.label} />
               </a>
-
-              <a
-                href="#shop"
-                className="hero-btn glass"
-              >
-                Перейти в магазин
-              </a>
-
-            </div>
-
+            ))}
           </div>
 
-          {/* RIGHT */}
-
-          <div className="hero-image-wrap">
-
-            <div className="hero-image-card">
-
-              <img
-                src={heroImg}
-                alt="Комод"
-                className="hero-image"
+          <div className="hero-slider-dots" aria-label="Перемикання банерів">
+            {slides.map((slide, index) => (
+              <button
+                key={slide.label}
+                type="button"
+                className={activeSlide === index ? "active" : ""}
+                aria-label={`Показати банер ${index + 1}`}
+                onClick={() => setActiveSlide(index)}
               />
-
-            </div>
-
+            ))}
           </div>
-
         </div>
-
-        {/* FEATURES */}
-
-        <div className="hero-features">
-
-          <Feature
-            icon={<ShieldCheck />}
-            title="Надійно"
-            text="Ваші речі під захистом"
-          />
-
-          <Feature
-            icon={<Zap />}
-            title="Швидко"
-            text="Оцінка за 5–15 хв"
-          />
-
-          <Feature
-            icon={<Percent />}
-            title="Вигідно"
-            text="Найкращі умови"
-          />
-
-          <Feature
-            icon={<Lock />}
-            title="Безпечно"
-            text="Чесні умови"
-          />
-
-        </div>
-
       </div>
-
     </section>
-
-  );
-}
-
-function Feature({
-  icon,
-  title,
-  text,
-}) {
-
-  return (
-
-    <div className="hero-feature">
-
-      <div className="feature-icon">
-        {icon}
-      </div>
-
-      <div>
-
-        <div className="feature-title">
-          {title}
-        </div>
-
-        <div className="feature-text">
-          {text}
-        </div>
-
-      </div>
-
-    </div>
-
   );
 }

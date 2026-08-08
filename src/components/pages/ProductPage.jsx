@@ -1,200 +1,86 @@
+import { ArrowLeft, CheckCircle2, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import "./product.css";
 
+const categoryLabels = {
+  tech: "Техніка",
+  gold: "Золото",
+  silver: "Срібло",
+  auto: "Авто",
+  diamond: "Діаманти"
+};
+
 export default function ProductPage() {
-
   const { id } = useParams();
-
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showFullDesc, setShowFullDesc] = useState(false);
 
   useEffect(() => {
-    fetchProduct();
-  }, []);
-
-  const fetchProduct = async () => {
-
-    const { data, error } = await supabase
-      .from("products")
-      .select("*")
-      .eq("id", id)
-      .single();
-
-    if (error) {
-      console.log(error);
+    const fetchProduct = async () => {
+      setLoading(true);
+      const { data, error } = await supabase.from("products").select("*").eq("id", id).single();
+      setProduct(error ? null : data);
       setLoading(false);
-      return;
-    }
-
-    setProduct(data);
-    setLoading(false);
-
-  };
+    };
+    fetchProduct();
+  }, [id]);
 
   if (loading) {
-    return (
-      <section className="product-page loading-page">
-        <div className="loader" />
-      </section>
-    );
+    return <section className="product-state"><div className="loader" /><p>Завантажуємо товар…</p></section>;
   }
 
   if (!product) {
-    return (
-      <section className="product-page loading-page">
-        <h2>Товар не знайдено 😢</h2>
-      </section>
-    );
+    return <section className="product-state"><h2>Товар не знайдено</h2><p>Можливо, його вже продано або видалено з каталогу.</p><Link to="/#shop" className="product-back"><ArrowLeft size={18} /> До магазину</Link></section>;
   }
 
+  const description = product.description || "Опис товару скоро буде додано. Уточніть характеристики та стан у менеджера.";
+
   return (
-
-    <section className="section">
-
+    <section className="section product-shell">
       <div className="product-page">
+        <Link to="/#shop" className="product-back product-back-top"><ArrowLeft size={18} /> Назад до магазину</Link>
 
-        {/* IMAGE */}
-
-        <div className="gallery">
-
-          <div className="main-image">
-
-            <img
-              src={product.image}
-              alt={product.title}
-              className="product-main-image"
-            />
-
+        <div className="product-layout">
+          <div className="product-gallery-panel">
+            <div className="product-image-frame">
+              <img src={product.image} alt={product.title} className="product-main-image" />
+              <div className="product-image-badges">
+                <span>{product.condition === "used" ? "Вживаний" : "Новий"}</span>
+                <span>{categoryLabels[product.category] || product.category}</span>
+              </div>
+            </div>
+            <div className="product-trust-row">
+              <span><ShieldCheck size={18} /> Перевірено</span>
+              <span><CheckCircle2 size={18} /> В наявності</span>
+            </div>
           </div>
 
+          <article className="product-detail-panel">
+            <span className="product-kicker">Магазин Комод</span>
+            <h1 className="product-title">{product.title}</h1>
+
+            <div className="product-price-panel">
+              <span>Ціна товару</span>
+              <strong>{Number(product.price || 0).toLocaleString("uk-UA")} грн</strong>
+              <small>Актуальну наявність підтвердить менеджер</small>
+            </div>
+
+            <div className="product-description-card">
+              <h2>Опис товару</h2>
+              <p className={showFullDesc ? "expanded" : ""}>{description}</p>
+              {description.length > 180 && <button type="button" className="toggle-desc" onClick={() => setShowFullDesc((value) => !value)}>{showFullDesc ? "Згорнути" : "Показати більше"}</button>}
+            </div>
+
+            <div className="product-location-note"><MapPin size={19} /><div><strong>Перегляд у відділенні</strong><span>Уточніть адресу та зручний час у менеджера</span></div></div>
+
+            <a href="https://t.me/+380636121217" target="_blank" rel="noreferrer" className="buy-btn"><MessageCircle size={20} /> Написати в Telegram</a>
+            <p className="product-note">Менеджер підтвердить наявність, стан товару та спосіб отримання.</p>
+          </article>
         </div>
-
-        {/* INFO */}
-
-        <div className="product-info">
-
-          {/* BADGES */}
-
-          <div className="product-badges">
-
-            <div className="product-badge">
-              {product.condition === "used"
-                ? "Б/У"
-                : "Новий"}
-            </div>
-
-            <div className="product-badge">
-              {product.category}
-            </div>
-
-            <div className="product-badge green-badge">
-              В наявності
-            </div>
-
-          </div>
-
-          {/* TITLE */}
-
-          <h1 className="product-title">
-            {product.title}
-          </h1>
-
-          {/* PRICE */}
-
-          <div className="price-block">
-
-            <span className="price-big">
-              {product.price.toLocaleString()} грн
-            </span>
-
-            <span className="price-note">
-              Ціна може змінюватися залежно від стану товару
-            </span>
-
-          </div>
-
-          {/* DESCRIPTION */}
-
-          <div className="product-description-card">
-
-            <h3 className="desc-title">
-              Опис товару
-            </h3>
-
-           <div className="description-wrapper">
-
-  <p className={`product-desc ${showFullDesc ? "expanded" : ""}`}>
-    {product.description ||
-      "Опис товару скоро буде додано."}
-  </p>
-
-  {product.description?.length > 180 && (
-    <button
-      className="toggle-desc"
-      onClick={() =>
-        setShowFullDesc(!showFullDesc)
-      }
-    >
-      {showFullDesc
-        ? "Згорнути"
-        : "Показати більше"}
-    </button>
-  )}
-
-</div>
-
-          </div>
-
-                    {/* BUTTONS */}
-
-          <div className="product-actions">
-
-            <a
-              href="https://t.me/"
-              target="_blank"
-              rel="noreferrer"
-              className="buy-btn"
-            >
-              Написати в Telegram
-            </a>
-
-          </div>
-
-          {/* TRUST BLOCK */}
-
-          <div className="trust">
-
-            <div>
-              ✅ Перевірений товар
-            </div>
-
-            <div>
-              🚚 Швидка відправка по Україні
-            </div>
-
-            <div>
-              🔒 Гарантія безпеки покупки
-            </div>
-
-          </div>
-
-          {/* BACK */}
-
-          <Link
-            to="/"
-            className="back-link"
-          >
-            ← Назад до магазину
-          </Link>
-
-        </div>
-
       </div>
-
     </section>
-
   );
 }

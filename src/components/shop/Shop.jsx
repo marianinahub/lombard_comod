@@ -1,242 +1,128 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { Check, Copy, RefreshCw, TicketPercent } from "lucide-react";
 import Filters from "/src/components/filters/Filters";
 import { supabase } from "../../lib/supabase";
 import "./shop.css";
 
+const categoryLabels = { tech: "Техніка", gold: "Золото", silver: "Срібло" };
+const conditionLabels = { used: "Вживаний", new: "Новий" };
+const ITEMS_STEP = 8;
+
 export default function Shop() {
-
   const [products, setProducts] = useState([]);
-
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
-  const [sort, setSort] = useState("");
-  const [visible, setVisible] = useState(8);
-
-  const ITEMS_STEP = 8;
+  const [condition, setCondition] = useState("");
+  const [order, setOrder] = useState("newest");
+  const [visible, setVisible] = useState(ITEMS_STEP);
+  const [status, setStatus] = useState("loading");
+  const [codeCopied, setCodeCopied] = useState(false);
   const bottomRef = useRef(null);
 
-  useEffect(() => {
-    fetchProducts();
-  }, []);
-
   const fetchProducts = async () => {
-
-    const { data, error } = await supabase
-      .from("products")
-      .select("*")
-      .order("id", { ascending: false });
-
+    setStatus("loading");
+    const { data, error } = await supabase.from("products").select("*").order("id", { ascending: false });
     if (error) {
-      console.log(error);
+      setStatus("error");
       return;
     }
-
-    setProducts(data);
+    setProducts(data || []);
+    setStatus("ready");
   };
 
-  let filtered = products.filter((p) =>
-    p.title.toLowerCase().includes(search.toLowerCase())
-  );
+  useEffect(() => { fetchProducts(); }, []);
 
-  if (category) {
-    filtered = filtered.filter(
-      (p) => p.category === category
-    );
-  }
+  const filtered = useMemo(() => {
+    const query = search.trim().toLocaleLowerCase("uk-UA");
+    const result = products.filter((product) => {
+      const matchesSearch = !query || product.title?.toLocaleLowerCase("uk-UA").includes(query);
+      return matchesSearch && (!category || product.category === category) && (!condition || product.condition === condition);
+    });
+    return [...result].sort((a, b) => {
+      if (order === "price-asc") return Number(a.price || 0) - Number(b.price || 0);
+      if (order === "price-desc") return Number(b.price || 0) - Number(a.price || 0);
+      return Number(b.id || 0) - Number(a.id || 0);
+    });
+  }, [products, search, category, condition, order]);
 
-  if (sort) {
-    filtered = filtered.filter(
-      (p) => p.condition === sort
-    );
-  }
-
-  const visibleItems = filtered.slice(0, visible);
+  const updateFilter = (setter) => (value) => { setter(value); setVisible(ITEMS_STEP); };
+  const clearFilters = () => {
+    setSearch(""); setCategory(""); setCondition(""); setOrder("newest"); setVisible(ITEMS_STEP);
+  };
+  const hasActiveFilters = Boolean(search || category || condition || order !== "newest");
+  const copyPromoCode = async () => {
+    await navigator.clipboard.writeText("KOMOD50");
+    setCodeCopied(true);
+    window.setTimeout(() => setCodeCopied(false), 1800);
+  };
 
   return (
-    <section id="shop" className="section">
-
+    <section id="shop" className="section shop-section">
       <div className="container">
-
-        <div className="shop-header fade-in">
-
-  <span className="shop-label">
-    Магазин Комод
-  </span>
-
-<p className="shop-subtitle">
-  Техніка, смартфони, золото, срібло та інші перевірені товари
-  з гарантією якості та швидкою відправкою по Україні.
-</p>
-</div>
-
-        <Filters
-          search={search}
-          setSearch={(v) => {
-            setSearch(v);
-            setVisible(8);
-          }}
-          category={category}
-          setCategory={(v) => {
-            setCategory(v);
-            setVisible(8);
-          }}
-          sort={sort}
-          setSort={(v) => {
-            setSort(v);
-            setVisible(8);
-          }}
-        />
-
-        <div className="shop-grid">
-
-          {visibleItems.map((p, i) => (
-
-            <Link
-  to={`/product/${p.id}`}
-  key={p.id}
-  className="product-card fade-in"
-  style={{
-    animationDelay: `${i * 0.05}s`,
-  }}
->
-  {/* BADGES */}
-
-  <div className="card-badges">
-
-    <span className="card-badge">
-      {p.condition === "used"
-        ? "Б/У"
-        : "Новий"}
-    </span>
-
-    <span className="card-badge blue">
-
-  {p.category === "tech"
-    ? "Техніка"
-    : p.category === "gold"
-    ? "Золото"
-    : p.category === "silver"
-    ? "Срібло"
-    : p.category}
-
-</span>
-  </div>
-
-  {/* IMAGE */}
-
-  <Link
-    to={`/product/${p.id}`}
-    className="img-wrap"
-  >
-
-    <img
-      src={p.image}
-      alt={p.title}
-      className="shop-image"
-    />
-
-  </Link>
-
-  {/* BODY */}
-
-  <div className="product-body">
-
-    <h3 className="shop-product-title">
-      {p.title}
-    </h3>
-
-    <div className="card-bottom">
-
-      <div>
-
-        <p className="product-price">
-          {p.price.toLocaleString()} грн
-        </p>
-
-        <span className="stock-label">
-          В наявності
-        </span>
-
-      </div>
-
-    </div>
-
-  </div>
-
-</Link>
-
-          ))}
-
+        <div className="shop-hero-panel fade-in">
+          <div className="shop-header">
+            <span className="shop-label">Магазин Комод</span>
+            <h2 className="shop-title">Перевірені товари <span>в наявності</span></h2>
+            <p className="shop-subtitle">Техніка та ювелірні вироби, які можна переглянути у відділенні. Перевірте наявність онлайн і забронюйте товар телефоном.</p>
+          </div>
         </div>
 
-        <div
-          className="load-more"
-          ref={bottomRef}
-        >
-
-          {visible < filtered.length && (
-
-            <button
-              className="btn btn-primary"
-              onClick={() => {
-
-                setVisible(
-                  (v) => v + ITEMS_STEP
-                );
-
-                setTimeout(() => {
-                  bottomRef.current?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "end",
-                  });
-                }, 100);
-
-              }}
-            >
-              Показати ще
-            </button>
-
-          )}
-
-          {visible > ITEMS_STEP && (
-
-            <button
-              className="btn btn-outline"
-              onClick={() => {
-
-                setVisible(ITEMS_STEP);
-
-                setTimeout(() => {
-                  bottomRef.current?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "end",
-                  });
-                }, 100);
-
-              }}
-            >
-              Згорнути
-            </button>
-
-          )}
-
+        <div className="shop-promo-board">
+          <div className="promo-icon" aria-hidden="true"><TicketPercent size={28} /></div>
+          <div className="promo-copy">
+            <span>Спеціальна пропозиція</span>
+            <strong>Знижка до 50%</strong>
+            <p>Покажіть промокод консультанту під час покупки.</p>
+          </div>
+          <button type="button" className="promo-code" onClick={copyPromoCode} aria-label="Скопіювати промокод KOMOD50">
+            <span>Промокод</span>
+            <strong>KOMOD50</strong>
+            {codeCopied ? <Check size={19} /> : <Copy size={19} />}
+          </button>
         </div>
 
-        {filtered.length === 0 && (
-          <p
-            style={{
-              textAlign: "center",
-              marginTop: "20px",
-            }}
-          >
-            Нічого не знайдено 😢
-          </p>
+        <div className="shop-toolbar">
+          <Filters search={search} setSearch={updateFilter(setSearch)} category={category} setCategory={updateFilter(setCategory)} condition={condition} setCondition={updateFilter(setCondition)} order={order} setOrder={updateFilter(setOrder)} onClear={clearFilters} hasActiveFilters={hasActiveFilters} />
+          <div className="shop-count" aria-live="polite"><span>{filtered.length}</span> товарів</div>
+        </div>
+
+        {status === "loading" && (
+          <div className="shop-grid" aria-label="Завантаження товарів">
+            {Array.from({ length: 8 }).map((_, index) => <div className="product-card product-skeleton" key={index} aria-hidden="true"><div /><span /><span /></div>)}
+          </div>
         )}
 
-      </div>
+        {status === "error" && (
+          <div className="shop-empty" role="alert"><strong>Не вдалося завантажити каталог</strong><p>Перевірте з’єднання та спробуйте ще раз.</p><button type="button" className="btn btn-primary" onClick={fetchProducts}><RefreshCw size={18} /> Оновити каталог</button></div>
+        )}
 
+        {status === "ready" && filtered.length > 0 && (
+          <div className="shop-grid">
+            {filtered.slice(0, visible).map((product) => (
+              <Link to={`/product/${product.id}`} key={product.id} className="product-card fade-in">
+                <div className="card-badges"><span className="card-badge condition-badge">{conditionLabels[product.condition] || "В наявності"}</span><span className="card-badge blue category-badge">{categoryLabels[product.category] || product.category}</span></div>
+                <div className="img-wrap"><img src={product.image} alt={product.title} className="shop-image" loading="lazy" /></div>
+                <div className="product-body">
+                  <h3 className="shop-product-title">{product.title}</h3>
+                  <div className="product-result">
+                    <span className="stock-label">В наявності</span>
+                    <p className="product-price">{Number(product.price || 0).toLocaleString("uk-UA")} грн</p>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+
+        {status === "ready" && filtered.length === 0 && (
+          <div className="shop-empty"><strong>За цими параметрами товарів немає</strong><p>Спробуйте іншу назву, категорію або стан.</p><button type="button" className="btn btn-primary" onClick={clearFilters}>Показати всі товари</button></div>
+        )}
+
+        {status === "ready" && filtered.length > 0 && (
+          <div className="load-more" ref={bottomRef}>{visible < filtered.length && <button className="btn btn-primary" onClick={() => setVisible((value) => value + ITEMS_STEP)}>Показати ще <span>{Math.min(ITEMS_STEP, filtered.length - visible)}</span></button>}{visible > ITEMS_STEP && <button className="btn btn-outline" onClick={() => { setVisible(ITEMS_STEP); document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" }); }}>Згорнути</button>}</div>
+        )}
+      </div>
     </section>
   );
 }
-

@@ -13,8 +13,19 @@ import goldGreenStoneDiamondRing750 from "../../assets/viber-products/gold-green
 import goldRedStoneDiamondRing750 from "../../assets/viber-products/gold-red-stone-diamond-ring-750-clean.png";
 import goldMulticolorStoneDiamondRing585 from "../../assets/viber-products/gold-multicolor-stone-diamond-ring-585-clean.png";
 import aventurineGoldBracelet585 from "../../assets/viber-products/aventurine-gold-bracelet-585-clean.png";
+import goldZirconiaRectangleEarrings585 from "../../assets/viber-products/gold-zirconia-rectangle-earrings-585-clean.png";
 
 export const products = [
+  {
+    id: "viber-gold-zirconia-rectangle-earrings-585",
+    title: "Золоті сережки з цирконієм",
+    price: 20033,
+    category: "gold",
+    condition: "used",
+    image: goldZirconiaRectangleEarrings585,
+    description:
+      "Сучасні підвісні сережки із золота 585 проби з прозорими цирконами. Вузька верхня частина та видовжені прямокутні підвіски повністю оздоблені каменями. Загальна вага 3,46 г. Виразна геометрична прикраса для святкового чи вечірнього образу.",
+  },
   {
     id: "viber-aventurine-gold-bracelet-585",
     title: "Браслет з авантюрином і золотом",

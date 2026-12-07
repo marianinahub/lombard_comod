@@ -22,8 +22,19 @@ import grunhelmFh03FanHeater from "../../assets/viber-products/grunhelm-fh-03-fa
 import zelmot48981MeatGrinder from "../../assets/viber-products/zelmot-489-81-meat-grinder-clean.png";
 import silverMarquiseZirconiaRing925 from "../../assets/viber-products/silver-marquise-zirconia-ring-925-clean.png";
 import silverFloralLeafZirconiaRing925 from "../../assets/viber-products/silver-floral-leaf-zirconia-ring-925-clean.png";
+import silverWavePaveZirconiaRing925 from "../../assets/viber-products/silver-wave-pave-zirconia-ring-925-clean.png";
 
 export const products = [
+  {
+    id: "viber-silver-wave-pave-zirconia-ring-925-17",
+    title: "Срібний хвилястий перстень із цирконіями",
+    price: 441,
+    category: "silver",
+    condition: "used",
+    image: silverWavePaveZirconiaRing925,
+    description:
+      "Сучасний перстень зі срібла 925 проби з широкою хвилястою верхівкою, оздобленою розсипом прозорих цирконіїв. Плавні поліровані лінії перетинають сяючу поверхню й підкреслюють асиметричний силует. Розмір 17, вага 2,94 г. Виразна прикраса для щоденного або святкового образу.",
+  },
   {
     id: "viber-silver-floral-leaf-zirconia-ring-925-195",
     title: "Срібний квітковий перстень із цирконіями",

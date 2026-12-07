@@ -20,8 +20,19 @@ import boschGst8000EJigsaw from "../../assets/viber-products/bosch-gst-8000-e-ji
 import tefalFiltraOneDeepFryer from "../../assets/viber-products/tefal-filtra-one-deep-fryer-clean.png";
 import grunhelmFh03FanHeater from "../../assets/viber-products/grunhelm-fh-03-fan-heater-clean.png";
 import zelmot48981MeatGrinder from "../../assets/viber-products/zelmot-489-81-meat-grinder-clean.png";
+import silverMarquiseZirconiaRing925 from "../../assets/viber-products/silver-marquise-zirconia-ring-925-clean.png";
 
 export const products = [
+  {
+    id: "viber-silver-marquise-zirconia-ring-925-205",
+    title: "Срібний перстень із цирконієм маркіз",
+    price: 657,
+    category: "silver",
+    condition: "used",
+    image: silverMarquiseZirconiaRing925,
+    description:
+      "Виразний перстень зі срібла 925 проби з великим прозорим цирконієм огранювання маркіз. Симетричні ажурні елементи у формі листя підкреслюють центральний камінь і створюють урочистий силует. Розмір 20,5, вага 4,38 г. Ефектна прикраса для святкового образу або подарунка.",
+  },
   {
     id: "viber-zelmot-489-81-meat-grinder",
     title: "Електрична м’ясорубка Zelmot 489.81",

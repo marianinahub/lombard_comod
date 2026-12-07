@@ -11,8 +11,19 @@ import goldDiamondRing583 from "../../assets/viber-products/gold-diamond-ring-58
 import goldDiamondRing750Geometric from "../../assets/viber-products/gold-diamond-ring-750-geometric-clean.png";
 import goldGreenStoneDiamondRing750 from "../../assets/viber-products/gold-green-stone-diamond-ring-750-clean.png";
 import goldRedStoneDiamondRing750 from "../../assets/viber-products/gold-red-stone-diamond-ring-750-clean.png";
+import goldMulticolorStoneDiamondRing585 from "../../assets/viber-products/gold-multicolor-stone-diamond-ring-585-clean.png";
 
 export const products = [
+  {
+    id: "viber-gold-multicolor-stone-diamond-ring-585-17",
+    title: "Золотий перстень із багатоколірним каменем і діамантами",
+    price: 24253,
+    category: "gold",
+    condition: "used",
+    image: goldMulticolorStoneDiamondRing585,
+    description:
+      "Яскравий золотий перстень 585 проби з великим прямокутним каменем, що має ефектний перехід кольору від рожевого до зеленого. Трикутні бічні вставки оздоблені розсипом діамантів. Розмір 17, вага 4,52 г. Незвичайна акцентна прикраса для святкового образу.",
+  },
   {
     id: "viber-gold-red-stone-diamond-ring-750-17",
     title: "Золотий перстень із червоним каменем і діамантами",

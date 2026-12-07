@@ -23,8 +23,19 @@ import zelmot48981MeatGrinder from "../../assets/viber-products/zelmot-489-81-me
 import silverMarquiseZirconiaRing925 from "../../assets/viber-products/silver-marquise-zirconia-ring-925-clean.png";
 import silverFloralLeafZirconiaRing925 from "../../assets/viber-products/silver-floral-leaf-zirconia-ring-925-clean.png";
 import silverWavePaveZirconiaRing925 from "../../assets/viber-products/silver-wave-pave-zirconia-ring-925-clean.png";
+import silverRoundHaloZirconiaRing925 from "../../assets/viber-products/silver-round-halo-zirconia-ring-925-clean.png";
 
 export const products = [
+  {
+    id: "viber-silver-round-halo-zirconia-ring-925-16",
+    title: "Срібний круглий перстень із цирконіями",
+    price: 631,
+    category: "silver",
+    condition: "used",
+    image: silverRoundHaloZirconiaRing925,
+    description:
+      "Елегантний перстень зі срібла 925 проби з великим круглим прозорим цирконієм у центрі та сяючим ореолом дрібних каменів. Ажурні проміжки в круглій оправі додають композиції легкості. Розмір 16, вага 4,51 г. Виразна класична прикраса для святкового образу або подарунка.",
+  },
   {
     id: "viber-silver-wave-pave-zirconia-ring-925-17",
     title: "Срібний хвилястий перстень із цирконіями",

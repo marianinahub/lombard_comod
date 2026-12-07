@@ -5,8 +5,19 @@ import powerfixPvcCutter from "../../assets/viber-products/powerfix-pvc-cutter.j
 import silverRing925Zirconia from "../../assets/viber-products/silver-ring-925-zirconia-clean.png";
 import goldRing585Zirconia from "../../assets/viber-products/gold-ring-585-zirconia-clean.png";
 import goldAnchorPendant750 from "../../assets/viber-products/gold-anchor-pendant-750-clean.png";
+import goldRing585ZirconiaCluster from "../../assets/viber-products/gold-ring-585-zirconia-cluster-clean.png";
 
 export const products = [
+  {
+    id: "viber-gold-ring-585-zirconia-cluster-16",
+    title: "Золота каблучка з розсипом цирконію",
+    price: 12078,
+    category: "gold",
+    condition: "used",
+    image: goldRing585ZirconiaCluster,
+    description:
+      "Ефектна золота каблучка 585 проби з великим круглим центральним цирконієм, обрамленим розсипом менших каменів. Доріжки цирконію на шинку додають виробу виразного блиску. Розмір 16, вага 2,47 г. Підійде для урочистого образу або особливого подарунка.",
+  },
   {
     id: "viber-gold-anchor-pendant-750",
     title: "Золотий кулон «Якір»",

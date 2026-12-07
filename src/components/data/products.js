@@ -26,8 +26,19 @@ import silverWavePaveZirconiaRing925 from "../../assets/viber-products/silver-wa
 import silverRoundHaloZirconiaRing925 from "../../assets/viber-products/silver-round-halo-zirconia-ring-925-clean.png";
 import silverDoubleFlowerZirconiaRing925 from "../../assets/viber-products/silver-double-flower-zirconia-ring-925-clean.png";
 import silverCheckerboardZirconiaRing925 from "../../assets/viber-products/silver-checkerboard-zirconia-ring-925-clean.png";
+import silverRainbowBaguetteRing925 from "../../assets/viber-products/silver-rainbow-baguette-ring-925-clean.png";
 
 export const products = [
+  {
+    id: "viber-silver-rainbow-baguette-ring-925-17",
+    title: "Срібна каблучка з райдужними каменями",
+    price: 1896,
+    category: "silver",
+    condition: "used",
+    image: silverRainbowBaguetteRing925,
+    description:
+      "Яскрава каблучка зі срібла 925 проби з рядом прямокутних каменів багетного огранювання у райдужній палітрі. Композицію завершують два витончені срібні метелики, оздоблені прозорими камінцями. Розмір 17, вага 2,23 г. Оригінальний кольоровий акцент для сучасного образу.",
+  },
   {
     id: "viber-silver-checkerboard-zirconia-ring-925-20",
     title: "Срібний перстень із гранованим кристалом",

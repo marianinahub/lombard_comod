@@ -24,8 +24,19 @@ import silverMarquiseZirconiaRing925 from "../../assets/viber-products/silver-ma
 import silverFloralLeafZirconiaRing925 from "../../assets/viber-products/silver-floral-leaf-zirconia-ring-925-clean.png";
 import silverWavePaveZirconiaRing925 from "../../assets/viber-products/silver-wave-pave-zirconia-ring-925-clean.png";
 import silverRoundHaloZirconiaRing925 from "../../assets/viber-products/silver-round-halo-zirconia-ring-925-clean.png";
+import silverDoubleFlowerZirconiaRing925 from "../../assets/viber-products/silver-double-flower-zirconia-ring-925-clean.png";
 
 export const products = [
+  {
+    id: "viber-silver-double-flower-zirconia-ring-925-165",
+    title: "Срібний подвійний перстень із цирконіями",
+    price: 432,
+    category: "silver",
+    condition: "used",
+    image: silverDoubleFlowerZirconiaRing925,
+    description:
+      "Витончений перстень зі срібла 925 проби з двома паралельними шинками, оздобленими доріжками прозорих цирконіїв. У центрі — виразна квіткова композиція з круглих каменів. Розмір 16,5, вага 2,88 г. Сяюча прикраса для щоденного образу або подарунка.",
+  },
   {
     id: "viber-silver-round-halo-zirconia-ring-925-16",
     title: "Срібний круглий перстень із цирконіями",

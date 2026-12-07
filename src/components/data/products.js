@@ -27,8 +27,19 @@ import silverRoundHaloZirconiaRing925 from "../../assets/viber-products/silver-r
 import silverDoubleFlowerZirconiaRing925 from "../../assets/viber-products/silver-double-flower-zirconia-ring-925-clean.png";
 import silverCheckerboardZirconiaRing925 from "../../assets/viber-products/silver-checkerboard-zirconia-ring-925-clean.png";
 import silverRainbowBaguetteRing925 from "../../assets/viber-products/silver-rainbow-baguette-ring-925-clean.png";
+import silverSnakeGreenZirconiaRing925 from "../../assets/viber-products/silver-snake-green-zirconia-ring-925-clean.png";
 
 export const products = [
+  {
+    id: "viber-silver-snake-green-zirconia-ring-925-175",
+    title: "Срібна каблучка-змія із зеленими каменями",
+    price: 1890,
+    category: "silver",
+    condition: "used",
+    image: silverSnakeGreenZirconiaRing925,
+    description:
+      "Ефектна відкрита каблучка у формі змії зі срібла 925 проби. Голівка оздоблена розсипом прозорих цирконіїв і двома зеленими каменями огранювання маркіз, а хвіст та шинка мають виразну фактуру луски. Розмір 17,5, вага 2,7 г. Сміливий акцент для сучасного образу.",
+  },
   {
     id: "viber-silver-rainbow-baguette-ring-925-17",
     title: "Срібна каблучка з райдужними каменями",

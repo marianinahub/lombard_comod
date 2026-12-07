@@ -29,7 +29,11 @@ export default function Shop() {
       setStatus("ready");
       return;
     }
-    setProducts(data?.length ? data : fallbackProducts);
+    const localTitles = new Set(fallbackProducts.map((product) => product.title.trim().toLocaleLowerCase("uk-UA")));
+    const remoteProducts = (data || []).filter(
+      (product) => !localTitles.has(product.title?.trim().toLocaleLowerCase("uk-UA")),
+    );
+    setProducts([...fallbackProducts, ...remoteProducts]);
     setStatus("ready");
   };
 
@@ -44,7 +48,7 @@ export default function Shop() {
     return [...result].sort((a, b) => {
       if (order === "price-asc") return Number(a.price || 0) - Number(b.price || 0);
       if (order === "price-desc") return Number(b.price || 0) - Number(a.price || 0);
-      return Number(b.id || 0) - Number(a.id || 0);
+      return 0;
     });
   }, [products, search, category, condition, order]);
 

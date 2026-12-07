@@ -2,8 +2,19 @@ import coffeePhilipsSenseo from "../../assets/viber-products/coffee-philips-sens
 import bialettiTuttocrema from "../../assets/viber-products/bialetti-tuttocrema.jpg";
 import severinJg3520 from "../../assets/viber-products/severin-jg3520.jpg";
 import powerfixPvcCutter from "../../assets/viber-products/powerfix-pvc-cutter.jpg";
+import silverRing925Zirconia from "../../assets/viber-products/silver-ring-925-zirconia-clean.png";
 
 export const products = [
+  {
+    id: "viber-silver-ring-925-zirconia-19",
+    title: "Срібна каблучка з цирконієм",
+    price: 1269,
+    category: "silver",
+    condition: "used",
+    image: silverRing925Zirconia,
+    description:
+      "Срібна каблучка 925 проби з великим квадратним цирконієм і декоративними вставками вздовж шинку. Розмір 19, вага 4,23 г. Виразний дизайн добре підходить для святкового образу або подарунка. Перед покупкою радимо уточнити актуальну наявність у менеджера.",
+  },
   {
     id: "viber-powerfix-pvc-cutter",
     title: "Ножиці для різання ПВХ-труб Powerfix Profi",

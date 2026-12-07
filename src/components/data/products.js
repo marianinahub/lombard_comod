@@ -7,8 +7,19 @@ import goldRing585Zirconia from "../../assets/viber-products/gold-ring-585-zirco
 import goldAnchorPendant750 from "../../assets/viber-products/gold-anchor-pendant-750-clean.png";
 import goldRing585ZirconiaCluster from "../../assets/viber-products/gold-ring-585-zirconia-cluster-clean.png";
 import goldHeartPearlPendant750 from "../../assets/viber-products/gold-heart-pearl-pendant-750-clean.png";
+import goldDiamondRing583 from "../../assets/viber-products/gold-diamond-ring-583-clean.png";
 
 export const products = [
+  {
+    id: "viber-gold-diamond-ring-583-205",
+    title: "Золотий перстень з діамантами",
+    price: 38903,
+    category: "gold",
+    condition: "used",
+    image: goldDiamondRing583,
+    description:
+      "Масивний золотий перстень 583 проби з виразною трикутною композицією натуральних діамантів. Рифлені декоративні лінії на широкому шинку підкреслюють геометричний дизайн. Розмір 20,5, вага 7,34 г. Ефектна статусна прикраса для особливого образу або подарунка.",
+  },
   {
     id: "viber-gold-heart-pearl-pendant-750",
     title: "Золотий кулон-серце з перлиною",

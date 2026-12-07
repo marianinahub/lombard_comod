@@ -16,8 +16,19 @@ import aventurineGoldBracelet585 from "../../assets/viber-products/aventurine-go
 import goldZirconiaRectangleEarrings585 from "../../assets/viber-products/gold-zirconia-rectangle-earrings-585-clean.png";
 import goldFlowerZirconiaRing585 from "../../assets/viber-products/gold-flower-zirconia-ring-585-clean.png";
 import goldFlowerZirconiaEarrings585 from "../../assets/viber-products/gold-flower-zirconia-earrings-585-clean.png";
+import boschGst8000EJigsaw from "../../assets/viber-products/bosch-gst-8000-e-jigsaw-clean.png";
 
 export const products = [
+  {
+    id: "viber-bosch-gst-8000-e-jigsaw",
+    title: "Електролобзик Bosch Professional GST 8000 E",
+    price: 2800,
+    category: "tech",
+    condition: "used",
+    image: boschGst8000EJigsaw,
+    description:
+      "Професійний мережевий електролобзик Bosch GST 8000 E потужністю 710 Вт. Регульована частота ходу 500–3100 ходів/хв. Максимальна глибина різання: дерево — 80 мм, алюміній — 20 мм, сталь — 10 мм. Надійний інструмент у робочому вживаному стані зі слідами експлуатації.",
+  },
   {
     id: "viber-gold-flower-zirconia-earrings-585",
     title: "Золоті квіткові сережки з цирконієм",

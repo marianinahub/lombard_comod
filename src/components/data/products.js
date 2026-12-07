@@ -3,8 +3,19 @@ import bialettiTuttocrema from "../../assets/viber-products/bialetti-tuttocrema.
 import severinJg3520 from "../../assets/viber-products/severin-jg3520.jpg";
 import powerfixPvcCutter from "../../assets/viber-products/powerfix-pvc-cutter.jpg";
 import silverRing925Zirconia from "../../assets/viber-products/silver-ring-925-zirconia-clean.png";
+import goldRing585Zirconia from "../../assets/viber-products/gold-ring-585-zirconia-clean.png";
 
 export const products = [
+  {
+    id: "viber-gold-ring-585-zirconia-185",
+    title: "Золота каблучка з цирконієм",
+    price: 8117,
+    category: "gold",
+    condition: "used",
+    image: goldRing585Zirconia,
+    description:
+      "Витончена золота каблучка 585 проби з круглим центральним цирконієм і доріжками дрібних каменів по боках. Розмір 18,5, вага 1,66 г. Легкий сучасний дизайн підходить для щоденного носіння, заручин або подарунка. Актуальну наявність уточнюйте у менеджера.",
+  },
   {
     id: "viber-silver-ring-925-zirconia-19",
     title: "Срібна каблучка з цирконієм",

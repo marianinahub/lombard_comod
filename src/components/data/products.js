@@ -12,8 +12,19 @@ import goldDiamondRing750Geometric from "../../assets/viber-products/gold-diamon
 import goldGreenStoneDiamondRing750 from "../../assets/viber-products/gold-green-stone-diamond-ring-750-clean.png";
 import goldRedStoneDiamondRing750 from "../../assets/viber-products/gold-red-stone-diamond-ring-750-clean.png";
 import goldMulticolorStoneDiamondRing585 from "../../assets/viber-products/gold-multicolor-stone-diamond-ring-585-clean.png";
+import aventurineGoldBracelet585 from "../../assets/viber-products/aventurine-gold-bracelet-585-clean.png";
 
 export const products = [
+  {
+    id: "viber-aventurine-gold-bracelet-585",
+    title: "Браслет з авантюрином і золотом",
+    price: 3937,
+    category: "gold",
+    condition: "used",
+    image: aventurineGoldBracelet585,
+    description:
+      "Витончений браслет із круглих намистин світло-зеленого авантюрину, доповнених золотими елементами 585 проби. Чорний шнур із плетеним регульованим замком дозволяє зручно підігнати розмір. Вага золотих елементів 0,68 г. Легка природна прикраса на щодень.",
+  },
   {
     id: "viber-gold-multicolor-stone-diamond-ring-585-17",
     title: "Золотий перстень із багатоколірним каменем і діамантами",

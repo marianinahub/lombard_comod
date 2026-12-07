@@ -9,8 +9,19 @@ import goldRing585ZirconiaCluster from "../../assets/viber-products/gold-ring-58
 import goldHeartPearlPendant750 from "../../assets/viber-products/gold-heart-pearl-pendant-750-clean.png";
 import goldDiamondRing583 from "../../assets/viber-products/gold-diamond-ring-583-clean.png";
 import goldDiamondRing750Geometric from "../../assets/viber-products/gold-diamond-ring-750-geometric-clean.png";
+import goldGreenStoneDiamondRing750 from "../../assets/viber-products/gold-green-stone-diamond-ring-750-clean.png";
 
 export const products = [
+  {
+    id: "viber-gold-green-stone-diamond-ring-750-19",
+    title: "Золотий перстень із зеленим каменем і діамантами",
+    price: 45913,
+    category: "gold",
+    condition: "used",
+    image: goldGreenStoneDiamondRing750,
+    description:
+      "Масивний золотий перстень 750 проби з яскравим зеленим каменем грушоподібного огранювання та доріжками діамантів прямокутного огранювання. Плавні переплетені лінії створюють виразний сучасний дизайн. Розмір 19, вага 5,97 г. Статусна прикраса для особливого образу.",
+  },
   {
     id: "viber-gold-diamond-ring-750-geometric-195",
     title: "Золотий перстень 750 проби з діамантами",

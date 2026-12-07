@@ -4,8 +4,19 @@ import severinJg3520 from "../../assets/viber-products/severin-jg3520.jpg";
 import powerfixPvcCutter from "../../assets/viber-products/powerfix-pvc-cutter.jpg";
 import silverRing925Zirconia from "../../assets/viber-products/silver-ring-925-zirconia-clean.png";
 import goldRing585Zirconia from "../../assets/viber-products/gold-ring-585-zirconia-clean.png";
+import goldAnchorPendant750 from "../../assets/viber-products/gold-anchor-pendant-750-clean.png";
 
 export const products = [
+  {
+    id: "viber-gold-anchor-pendant-750",
+    title: "Золотий кулон «Якір»",
+    price: 15250,
+    category: "gold",
+    condition: "used",
+    image: goldAnchorPendant750,
+    description:
+      "Оригінальний двоколірний кулон із золота 750 проби у морському стилі. Центральний золотий якір обрамлений круглим декоративним канатом білого кольору. Вага виробу 2,44 г. Виразна прикраса для ланцюжка та символічний подарунок. Актуальну наявність уточнюйте у менеджера.",
+  },
   {
     id: "viber-gold-ring-585-zirconia-185",
     title: "Золота каблучка з цирконієм",

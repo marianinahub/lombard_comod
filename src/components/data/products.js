@@ -19,8 +19,19 @@ import goldFlowerZirconiaEarrings585 from "../../assets/viber-products/gold-flow
 import boschGst8000EJigsaw from "../../assets/viber-products/bosch-gst-8000-e-jigsaw-clean.png";
 import tefalFiltraOneDeepFryer from "../../assets/viber-products/tefal-filtra-one-deep-fryer-clean.png";
 import grunhelmFh03FanHeater from "../../assets/viber-products/grunhelm-fh-03-fan-heater-clean.png";
+import zelmot48981MeatGrinder from "../../assets/viber-products/zelmot-489-81-meat-grinder-clean.png";
 
 export const products = [
+  {
+    id: "viber-zelmot-489-81-meat-grinder",
+    title: "Електрична м’ясорубка Zelmot 489.81",
+    price: null,
+    category: "tech",
+    condition: "used",
+    image: zelmot48981MeatGrinder,
+    description:
+      "Електрична м’ясорубка Zelmot 489.81 потужністю близько 1900 Вт і продуктивністю до 2,5 кг/хв. У комплекті металевий робочий блок, насадки-барабани для натирання та шаткування, а також пластикові насадки для формування ковбасок. Вживаний стан, комплект показано на фото. Ціну уточнюйте у менеджера.",
+  },
   {
     id: "viber-grunhelm-fh-03-fan-heater",
     title: "Тепловентилятор Grunhelm FH-03",

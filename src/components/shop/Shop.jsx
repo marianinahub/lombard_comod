@@ -113,7 +113,7 @@ export default function Shop() {
                   <h3 className="shop-product-title">{product.title}</h3>
                   <div className="product-result">
                     <span className="stock-label">В наявності</span>
-                    <p className="product-price">{Number(product.price || 0).toLocaleString("uk-UA")} грн</p>
+                    <p className="product-price">{product.price == null ? "Ціну уточнюйте" : `${Number(product.price).toLocaleString("uk-UA")} грн`}</p>
                   </div>
                 </div>
               </Link>

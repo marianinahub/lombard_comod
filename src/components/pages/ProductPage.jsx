@@ -66,7 +66,7 @@ export default function ProductPage() {
 
             <div className="product-price-panel">
               <span>Ціна товару</span>
-              <strong>{Number(product.price || 0).toLocaleString("uk-UA")} грн</strong>
+              <strong>{product.price == null ? "Ціну уточнюйте" : `${Number(product.price).toLocaleString("uk-UA")} грн`}</strong>
               <small>Актуальну наявність підтвердить менеджер</small>
             </div>
 

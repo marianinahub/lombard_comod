@@ -6,8 +6,19 @@ import silverRing925Zirconia from "../../assets/viber-products/silver-ring-925-z
 import goldRing585Zirconia from "../../assets/viber-products/gold-ring-585-zirconia-clean.png";
 import goldAnchorPendant750 from "../../assets/viber-products/gold-anchor-pendant-750-clean.png";
 import goldRing585ZirconiaCluster from "../../assets/viber-products/gold-ring-585-zirconia-cluster-clean.png";
+import goldHeartPearlPendant750 from "../../assets/viber-products/gold-heart-pearl-pendant-750-clean.png";
 
 export const products = [
+  {
+    id: "viber-gold-heart-pearl-pendant-750",
+    title: "Золотий кулон-серце з перлиною",
+    price: 7063,
+    category: "gold",
+    condition: "used",
+    image: goldHeartPearlPendant750,
+    description:
+      "Ніжний кулон у формі серця із золота 750 проби з круглою білою перлиною в центрі. Вага виробу 1,13 г. Лаконічний романтичний дизайн пасуватиме до тонкого ланцюжка та стане гарним подарунком. Актуальну наявність уточнюйте у менеджера.",
+  },
   {
     id: "viber-gold-ring-585-zirconia-cluster-16",
     title: "Золота каблучка з розсипом цирконію",

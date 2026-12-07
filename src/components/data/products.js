@@ -8,8 +8,19 @@ import goldAnchorPendant750 from "../../assets/viber-products/gold-anchor-pendan
 import goldRing585ZirconiaCluster from "../../assets/viber-products/gold-ring-585-zirconia-cluster-clean.png";
 import goldHeartPearlPendant750 from "../../assets/viber-products/gold-heart-pearl-pendant-750-clean.png";
 import goldDiamondRing583 from "../../assets/viber-products/gold-diamond-ring-583-clean.png";
+import goldDiamondRing750Geometric from "../../assets/viber-products/gold-diamond-ring-750-geometric-clean.png";
 
 export const products = [
+  {
+    id: "viber-gold-diamond-ring-750-geometric-195",
+    title: "Золотий перстень 750 проби з діамантами",
+    price: 18735,
+    category: "gold",
+    condition: "used",
+    image: goldDiamondRing750Geometric,
+    description:
+      "Оригінальний золотий перстень 750 проби з геометричною композицією: центральним діамантом прямокутного огранювання та трьома круглими діамантами. Ажурні квадратні елементи створюють легкий сучасний силует. Розмір 19,5, вага 2,86 г. Виразна прикраса для особливого подарунка.",
+  },
   {
     id: "viber-gold-diamond-ring-583-205",
     title: "Золотий перстень з діамантами",

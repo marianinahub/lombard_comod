@@ -25,8 +25,19 @@ import silverFloralLeafZirconiaRing925 from "../../assets/viber-products/silver-
 import silverWavePaveZirconiaRing925 from "../../assets/viber-products/silver-wave-pave-zirconia-ring-925-clean.png";
 import silverRoundHaloZirconiaRing925 from "../../assets/viber-products/silver-round-halo-zirconia-ring-925-clean.png";
 import silverDoubleFlowerZirconiaRing925 from "../../assets/viber-products/silver-double-flower-zirconia-ring-925-clean.png";
+import silverCheckerboardZirconiaRing925 from "../../assets/viber-products/silver-checkerboard-zirconia-ring-925-clean.png";
 
 export const products = [
+  {
+    id: "viber-silver-checkerboard-zirconia-ring-925-20",
+    title: "Срібний перстень із гранованим кристалом",
+    price: 627,
+    category: "silver",
+    condition: "used",
+    image: silverCheckerboardZirconiaRing925,
+    description:
+      "Оригінальний перстень зі срібла 925 проби з великим прозорим кристалом шахового огранювання, що створює райдужні відблиски. Широкі плечики оформлені кількома плавними полірованими лініями. Розмір 20, вага 3,92 г. Виразна прикраса з сучасним геометричним характером.",
+  },
   {
     id: "viber-silver-double-flower-zirconia-ring-925-165",
     title: "Срібний подвійний перстень із цирконіями",

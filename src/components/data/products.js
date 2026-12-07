@@ -17,8 +17,19 @@ import goldZirconiaRectangleEarrings585 from "../../assets/viber-products/gold-z
 import goldFlowerZirconiaRing585 from "../../assets/viber-products/gold-flower-zirconia-ring-585-clean.png";
 import goldFlowerZirconiaEarrings585 from "../../assets/viber-products/gold-flower-zirconia-earrings-585-clean.png";
 import boschGst8000EJigsaw from "../../assets/viber-products/bosch-gst-8000-e-jigsaw-clean.png";
+import tefalFiltraOneDeepFryer from "../../assets/viber-products/tefal-filtra-one-deep-fryer-clean.png";
 
 export const products = [
+  {
+    id: "viber-tefal-filtra-one-deep-fryer",
+    title: "Фритюрниця Tefal Filtra One",
+    price: 600,
+    category: "tech",
+    condition: "used",
+    image: tefalFiltraOneDeepFryer,
+    description:
+      "Електрична фритюрниця Tefal Filtra One у корпусі з нержавіючої сталі. Модель оснащена системою фільтрації олії, регулятором температури та зручною складаною ручкою кошика. Вживаний робочий стан із природними слідами експлуатації. Практичний варіант для домашнього приготування картоплі фрі та інших страв.",
+  },
   {
     id: "viber-bosch-gst-8000-e-jigsaw",
     title: "Електролобзик Bosch Professional GST 8000 E",

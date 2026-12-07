@@ -2,6 +2,7 @@ import { ArrowLeft, CheckCircle2, MapPin, MessageCircle, ShieldCheck } from "luc
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
+import { products as fallbackProducts } from "../data/products";
 import "./product.css";
 
 const categoryLabels = {
@@ -22,7 +23,8 @@ export default function ProductPage() {
     const fetchProduct = async () => {
       setLoading(true);
       const { data, error } = await supabase.from("products").select("*").eq("id", id).single();
-      setProduct(error ? null : data);
+      const fallbackProduct = fallbackProducts.find((item) => String(item.id) === String(id));
+      setProduct(error ? fallbackProduct || null : data || fallbackProduct || null);
       setLoading(false);
     };
     fetchProduct();

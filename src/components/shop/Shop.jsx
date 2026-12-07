@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Check, Copy, RefreshCw, TicketPercent } from "lucide-react";
 import Filters from "/src/components/filters/Filters";
 import { supabase } from "../../lib/supabase";
+import { products as fallbackProducts } from "../data/products";
 import "./shop.css";
 
 const categoryLabels = { tech: "Техніка", gold: "Золото", silver: "Срібло" };
@@ -24,10 +25,11 @@ export default function Shop() {
     setStatus("loading");
     const { data, error } = await supabase.from("products").select("*").order("id", { ascending: false });
     if (error) {
-      setStatus("error");
+      setProducts(fallbackProducts);
+      setStatus("ready");
       return;
     }
-    setProducts(data || []);
+    setProducts(data?.length ? data : fallbackProducts);
     setStatus("ready");
   };
 

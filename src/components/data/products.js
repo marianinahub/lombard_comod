@@ -28,8 +28,19 @@ import silverDoubleFlowerZirconiaRing925 from "../../assets/viber-products/silve
 import silverCheckerboardZirconiaRing925 from "../../assets/viber-products/silver-checkerboard-zirconia-ring-925-clean.png";
 import silverRainbowBaguetteRing925 from "../../assets/viber-products/silver-rainbow-baguette-ring-925-clean.png";
 import silverSnakeGreenZirconiaRing925 from "../../assets/viber-products/silver-snake-green-zirconia-ring-925-clean.png";
+import silverPurpleHeartRing925 from "../../assets/viber-products/silver-purple-heart-ring-925-clean.png";
 
 export const products = [
+  {
+    id: "viber-silver-purple-heart-ring-925-165",
+    title: "Срібний перстень із фіолетовим серцем",
+    price: 420,
+    category: "silver",
+    condition: "used",
+    image: silverPurpleHeartRing925,
+    description:
+      "Ніжний мінімалістичний перстень зі срібла 925 проби з фіолетовим каменем огранювання серце. Камінь закріплений у лаконічній оправі з трьома крапанами, а гладка полірована шинка підкреслює його насичений колір. Розмір 16,5, вага 1,4 г. Романтична прикраса для щоденного образу або подарунка.",
+  },
   {
     id: "viber-silver-snake-green-zirconia-ring-925-175",
     title: "Срібна каблучка-змія із зеленими каменями",

@@ -14,8 +14,19 @@ import goldRedStoneDiamondRing750 from "../../assets/viber-products/gold-red-sto
 import goldMulticolorStoneDiamondRing585 from "../../assets/viber-products/gold-multicolor-stone-diamond-ring-585-clean.png";
 import aventurineGoldBracelet585 from "../../assets/viber-products/aventurine-gold-bracelet-585-clean.png";
 import goldZirconiaRectangleEarrings585 from "../../assets/viber-products/gold-zirconia-rectangle-earrings-585-clean.png";
+import goldFlowerZirconiaRing585 from "../../assets/viber-products/gold-flower-zirconia-ring-585-clean.png";
 
 export const products = [
+  {
+    id: "viber-gold-flower-zirconia-ring-585-17",
+    title: "Золотий квітковий перстень із цирконієм",
+    price: 14649,
+    category: "gold",
+    condition: "used",
+    image: goldFlowerZirconiaRing585,
+    description:
+      "Витончений перстень із золота 585 проби з ажурною квітковою композицією та круглим прозорим цирконієм. Легка відкрита форма й геометричні пелюстки створюють сучасний мінімалістичний образ. Розмір 17, вага 2,53 г. Елегантна прикраса на щодень або для подарунка.",
+  },
   {
     id: "viber-gold-zirconia-rectangle-earrings-585",
     title: "Золоті сережки з цирконієм",

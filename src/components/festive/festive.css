@@ -39,8 +39,8 @@
 .festive-card-footer { margin-top:3px; color:rgba(255,241,168,.78); font-size:13px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
 @keyframes festive-stars { to { background-position:0 38px; } }
 
-body { background:linear-gradient(180deg,#fff 0%,#fff9f2 45%,#f2faf6 100%); }
-body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(circle at 8% 18%,rgba(217,169,40,.11),transparent 22%),radial-gradient(circle at 94% 42%,rgba(20,99,63,.09),transparent 24%),radial-gradient(circle at 18% 82%,rgba(143,23,56,.07),transparent 20%); }
+body { background-color:#fffaf4; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%238f1738' stroke-opacity='.10' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M38 20v36M22 29l32 18M54 29L22 47M38 20l-4 6M38 20l4 6M38 56l-4-6M38 56l4-6'/%3E%3Cpath d='M140 113v28M128 120l24 14M152 120l-24 14'/%3E%3C/g%3E%3Cg fill='%23d9a928' fill-opacity='.15'%3E%3Ccircle cx='91' cy='34' r='2'/%3E%3Ccircle cx='23' cy='115' r='1.5'/%3E%3Ccircle cx='161' cy='69' r='1.8'/%3E%3Cpath d='M96 112l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(circle at 10% 12%,rgba(217,169,40,.16),transparent 26%),radial-gradient(circle at 91% 38%,rgba(20,99,63,.13),transparent 28%),radial-gradient(circle at 16% 78%,rgba(143,23,56,.1),transparent 25%),linear-gradient(145deg,#fffdf9 0%,#fff5e8 46%,#edf8f2 100%); background-size:180px 180px,auto,auto,auto,auto; background-attachment:fixed; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(115deg,transparent 0 47%,rgba(255,255,255,.34) 50%,transparent 53%); background-size:420px 100%; opacity:.55; }
 .header { border-top:18px solid transparent; background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,248,238,.95)); border-bottom-color:rgba(143,23,56,.16); }
 .header.scrolled { box-shadow:0 14px 34px rgba(95,13,38,.11); }
 .hero { position:relative; padding-top:166px !important; overflow:hidden; background:radial-gradient(circle at 10% 15%,rgba(217,169,40,.18),transparent 26%),radial-gradient(circle at 92% 14%,rgba(143,23,56,.15),transparent 24%),linear-gradient(135deg,#fff 0%,#fff8ed 58%,#edf8f2 100%) !important; }
@@ -51,8 +51,9 @@ body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:n
 .hero-slider-shell { position:relative; border:3px solid rgba(217,169,40,.72) !important; box-shadow:0 22px 58px rgba(95,13,38,.2),0 0 0 7px rgba(255,255,255,.82),0 0 0 9px rgba(20,99,63,.12) !important; }
 .hero-slider-shell::after { content:"❄  ✦  ❄"; position:absolute; z-index:5; right:16px; top:17px; color:#fff1a8; font-size:18px; letter-spacing:5px; text-shadow:0 2px 10px rgba(50,4,18,.65); }
 .hero-slider-shell::before { content:"Святкові пропозиції"; position:absolute; z-index:5; top:14px; left:14px; padding:8px 14px; border-radius:999px; background:linear-gradient(135deg,var(--festive-red-dark),var(--festive-red)); color:#fff; font-size:12px; font-weight:900; box-shadow:0 8px 22px rgba(95,13,38,.28); }
-.section { position:relative; }
-.section:nth-of-type(even) { background-image:radial-gradient(circle at 4% 10%,rgba(217,169,40,.09),transparent 20%),radial-gradient(circle at 96% 90%,rgba(20,99,63,.08),transparent 20%); }
+.section { position:relative; background-color:rgba(255,255,255,.74) !important; background-image:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,250,242,.38)) !important; backdrop-filter:blur(2px); }
+.section:nth-of-type(even) { background-color:rgba(244,251,247,.68) !important; background-image:radial-gradient(circle at 4% 10%,rgba(217,169,40,.1),transparent 20%),radial-gradient(circle at 96% 90%,rgba(20,99,63,.1),transparent 20%) !important; }
+.shop-section,.reviews { background-color:rgba(255,248,238,.66) !important; }
 .section:not(.product-shell)::before { content:"✦  ❄  ✦"; position:absolute; left:50%; top:11px; transform:translateX(-50%); color:rgba(143,23,56,.28); font-size:13px; letter-spacing:8px; white-space:nowrap; }
 .services-label,.calc-label,.about-label,.reviews-label,.contact-label,.shop-label,.product-badge,.card-badge,.badge { background:#fff7df !important; border-color:rgba(217,169,40,.36) !important; color:var(--festive-red-dark) !important; }
 .services-title span,.calc-title span,.about-heading span,.reviews-title span,.contact-heading span,.hero-title span { color:var(--festive-red) !important; }

@@ -11,6 +11,13 @@
 .festive-music { position:fixed; right:18px; bottom:20px; z-index:1200; min-height:48px; display:inline-flex; align-items:center; gap:9px; padding:0 16px; border:1px solid rgba(255,241,168,.5); border-radius:999px; background:linear-gradient(135deg,var(--festive-red-dark),var(--festive-red)); color:#fff; box-shadow:0 14px 32px rgba(95,13,38,.3); font-size:13px; font-weight:900; }
 .festive-music.is-playing { background:linear-gradient(135deg,#0f4f32,var(--festive-green)); animation:festive-pulse 1.5s ease-in-out infinite; }
 @keyframes festive-pulse { 50% { box-shadow:0 14px 38px rgba(20,99,63,.44),0 0 0 7px rgba(217,169,40,.12); } }
+.festive-sound-gate { position:fixed; inset:0; z-index:1400; display:grid; place-items:center; padding:20px; background:rgba(36,4,14,.72); backdrop-filter:blur(8px); }
+.festive-sound-card { width:min(440px,100%); display:flex; flex-direction:column; align-items:center; gap:14px; padding:34px 28px; border:2px solid rgba(255,241,168,.7); border-radius:28px; background:radial-gradient(circle at top,#9e2044,#5f0d26 58%,#113f2c); color:#fff; text-align:center; box-shadow:0 28px 80px rgba(24,2,9,.48); }
+.festive-sound-card > svg { color:var(--festive-gold-light); }
+.festive-sound-card strong { font-size:clamp(22px,4vw,30px); line-height:1.15; color:var(--festive-gold-light); }
+.festive-sound-card span { font-size:16px; color:rgba(255,255,255,.88); }
+.festive-sound-card button { min-height:52px; display:inline-flex; align-items:center; justify-content:center; gap:9px; padding:0 24px; border-radius:999px; background:linear-gradient(135deg,#ffe58a,var(--festive-gold)); color:#4b0b1e; font-size:16px; font-weight:900; box-shadow:0 12px 26px rgba(0,0,0,.22); }
+.festive-sound-card .festive-sound-skip { min-height:36px; padding:0 8px; background:transparent; color:rgba(255,255,255,.76); font-size:14px; box-shadow:none; text-decoration:underline; }
 
 body { background:linear-gradient(180deg,#fff 0%,#fff9f2 45%,#f2faf6 100%); }
 .header { border-top:8px solid transparent; background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,248,238,.95)); border-bottom-color:rgba(143,23,56,.16); }

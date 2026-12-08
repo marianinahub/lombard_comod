@@ -2,62 +2,50 @@ import { useEffect, useRef, useState } from "react";
 import { Music, Music2, Sparkles, X } from "lucide-react";
 import "./festive.css";
 
-const melody = [
-  [659, .18], [659, .18], [659, .36], [659, .18], [659, .18], [659, .36],
-  [659, .18], [784, .18], [523, .24], [587, .12], [659, .58],
-  [698, .18], [698, .18], [698, .24], [698, .12], [698, .18], [659, .18],
-  [659, .18], [659, .12], [659, .12], [587, .18], [587, .18], [659, .18], [587, .36], [784, .36]
-];
-
 export default function FestiveExperience() {
   const [playing, setPlaying] = useState(false);
   const [bannerVisible, setBannerVisible] = useState(true);
+  const [needsSoundPermission, setNeedsSoundPermission] = useState(false);
   const audioRef = useRef(null);
-  const timersRef = useRef([]);
 
   const stopMusic = () => {
-    timersRef.current.forEach(window.clearTimeout);
-    timersRef.current = [];
     if (audioRef.current) {
-      audioRef.current.close().catch(() => {});
-      audioRef.current = null;
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
     }
     setPlaying(false);
   };
 
   const playMusic = async () => {
-    stopMusic();
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext) return;
-    const context = new AudioContext();
-    audioRef.current = context;
-    await context.resume();
+    if (!audioRef.current) return;
+    await audioRef.current.play();
     setPlaying(true);
-    let cursor = context.currentTime + .06;
-
-    melody.forEach(([frequency, duration]) => {
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(.0001, cursor);
-      gain.gain.exponentialRampToValueAtTime(.11, cursor + .015);
-      gain.gain.exponentialRampToValueAtTime(.0001, cursor + duration);
-      oscillator.connect(gain).connect(context.destination);
-      oscillator.start(cursor);
-      oscillator.stop(cursor + duration + .02);
-      cursor += duration + .045;
-    });
-
-    timersRef.current.push(window.setTimeout(stopMusic, Math.max(0, (cursor - context.currentTime + .2) * 1000)));
+    setNeedsSoundPermission(false);
   };
 
   useEffect(() => {
-    const autoplay = window.setTimeout(() => playMusic().catch(() => setPlaying(false)), 450);
+    const audio = new Audio("/audio/jingle-bells.mp3");
+    audio.preload = "auto";
+    audio.volume = 0.58;
+    audio.loop = true;
+    audio.addEventListener("play", () => setPlaying(true));
+    audio.addEventListener("pause", () => setPlaying(false));
+    audioRef.current = audio;
+
+    const autoplay = window.setTimeout(() => {
+      audio.play().then(() => {
+        setPlaying(true);
+        setNeedsSoundPermission(false);
+      }).catch(() => {
+        setPlaying(false);
+        setNeedsSoundPermission(true);
+      });
+    }, 250);
+
     return () => {
       window.clearTimeout(autoplay);
-      timersRef.current.forEach(window.clearTimeout);
-      if (audioRef.current) audioRef.current.close().catch(() => {});
+      audio.pause();
+      audioRef.current = null;
     };
   }, []);
 
@@ -87,6 +75,22 @@ export default function FestiveExperience() {
           <span>Вигідні покупки та теплі подарунки вже чекають на вас</span>
           <button type="button" onClick={() => setBannerVisible(false)} aria-label="Закрити привітання"><X size={17} /></button>
         </aside>
+      )}
+
+      {needsSoundPermission && (
+        <div className="festive-sound-gate" role="dialog" aria-modal="true" aria-labelledby="festive-sound-title">
+          <div className="festive-sound-card">
+            <Sparkles size={30} />
+            <strong id="festive-sound-title">Зустрічайте свята з «Комодом»</strong>
+            <span>Увімкнути повну пісню Jingle Bells?</span>
+            <button type="button" onClick={() => playMusic().catch(() => {})}>
+              <Music size={20} /> Увійти з музикою
+            </button>
+            <button type="button" className="festive-sound-skip" onClick={() => setNeedsSoundPermission(false)}>
+              Увійти без музики
+            </button>
+          </div>
+        </div>
       )}
 
       <button type="button" className={`festive-music ${playing ? "is-playing" : ""}`} onClick={playing ? stopMusic : playMusic} aria-label={playing ? "Вимкнути Jingle Bells" : "Увімкнути Jingle Bells"} title={playing ? "Вимкнути мелодію" : "Увімкнути Jingle Bells"}>

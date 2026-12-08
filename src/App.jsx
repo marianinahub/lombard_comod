@@ -1,4 +1,5 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 
 import Header from "./components/header/Header";
 import Hero from "./components/hero/Hero";
@@ -55,6 +56,19 @@ function Home() {
 
 }
 
+function RouteScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (pathname === "/" && !hash) {
+      window.history.scrollRestoration = "manual";
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
+
 export default function App() {
 
   return (
@@ -62,6 +76,8 @@ export default function App() {
     <>
 
       <FestiveExperience />
+
+      <RouteScrollManager />
 
       <Header />
 

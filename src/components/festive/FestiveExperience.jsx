@@ -51,7 +51,9 @@ export default function FestiveExperience() {
 
   return (
     <>
-      <div className="festive-lights" aria-hidden="true" />
+      <div className="festive-lights" aria-hidden="true">
+        {Array.from({ length: 18 }, (_, index) => <i key={index} />)}
+      </div>
       <div className="snowfall" aria-hidden="true">
         {Array.from({ length: 28 }, (_, index) => (
           <i
@@ -80,6 +82,9 @@ export default function FestiveExperience() {
       {needsSoundPermission && (
         <div className="festive-sound-gate" role="dialog" aria-modal="true" aria-labelledby="festive-sound-title">
           <div className="festive-sound-card">
+            <div className="festive-ornament ornament-left" aria-hidden="true" />
+            <div className="festive-ornament ornament-right" aria-hidden="true" />
+            <div className="festive-card-stars" aria-hidden="true">✦ · ✧ · ✦</div>
             <Sparkles size={30} />
             <strong id="festive-sound-title">Зустрічайте свята з «Комодом»</strong>
             <span>Увімкнути повну пісню Jingle Bells?</span>
@@ -89,6 +94,7 @@ export default function FestiveExperience() {
             <button type="button" className="festive-sound-skip" onClick={() => setNeedsSoundPermission(false)}>
               Увійти без музики
             </button>
+            <div className="festive-card-footer" aria-hidden="true">❄ &nbsp; Зі святами! &nbsp; ❄</div>
           </div>
         </div>
       )}

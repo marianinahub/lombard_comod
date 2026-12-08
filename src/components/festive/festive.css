@@ -1,4 +1,10 @@
 :root { --festive-red:#8f1738; --festive-red-dark:#5f0d26; --festive-gold:#d9a928; --festive-gold-light:#fff1a8; --festive-green:#14633f; }
+html:root { --blue:#9b1b42; --blue-dark:#65102c; --blue-soft:#fff4dd; --blue-highlight:#fff0b8; --blue-bright:#d8aa2f; --blue-main:#9b1b42; --blue-deep:#5f0d26; --ink:#34101d; --text:#4b2732; --muted:#76616a; --line:rgba(143,23,56,.16); --page:#fffaf2; --card:#fffefa; --surface-tint:#f0f8f3; --shadow:0 16px 38px rgba(72,8,29,.1); --shadow-soft:0 10px 24px rgba(72,8,29,.08); --shadow-accent:0 16px 34px rgba(143,23,56,.26); }
+
+::selection { background:rgba(217,169,40,.34); color:var(--festive-red-dark); }
+::-webkit-scrollbar-track { background:#fff5e3; }
+::-webkit-scrollbar-thumb { background:linear-gradient(180deg,var(--festive-gold),var(--festive-red),var(--festive-green)); }
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible { outline-color:rgba(217,169,40,.62) !important; }
 
 .festive-banner { position:fixed; inset:82px 0 auto; z-index:990; min-height:44px; display:flex; align-items:center; justify-content:center; gap:10px; padding:8px 52px; overflow:hidden; background:linear-gradient(110deg,#4c071c,var(--festive-red) 46%,#0b5233); color:#fff; box-shadow:0 8px 24px rgba(95,13,38,.24); font-size:14px; }
 .festive-banner::before,.festive-banner::after { content:"✦"; position:absolute; color:rgba(255,241,168,.42); font-size:34px; animation:festive-twinkle 2.4s ease-in-out infinite; }
@@ -57,6 +63,18 @@ body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:n
 .section:not(.product-shell)::before { content:"✦  ❄  ✦"; position:absolute; left:50%; top:11px; transform:translateX(-50%); color:rgba(143,23,56,.28); font-size:13px; letter-spacing:8px; white-space:nowrap; }
 .services-label,.calc-label,.about-label,.reviews-label,.contact-label,.shop-label,.product-badge,.card-badge,.badge { background:#fff7df !important; border-color:rgba(217,169,40,.36) !important; color:var(--festive-red-dark) !important; }
 .services-title span,.calc-title span,.about-heading span,.reviews-title span,.contact-heading span,.hero-title span { color:var(--festive-red) !important; }
+.calc-tabs,.shop-toolbar,.filters-panel,.product-info,.product-description-card { background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,247,229,.9)) !important; border-color:rgba(217,169,40,.3) !important; }
+.calc-tab.active,.filter-button.active,.category-filter.active,.condition-filter.active { background:linear-gradient(135deg,var(--festive-green),#0d4d31) !important; color:#fff !important; border-color:rgba(255,241,168,.32) !important; }
+input,select,textarea,.filter-select,.search-input { border-color:rgba(143,23,56,.2) !important; background-color:rgba(255,254,250,.94) !important; color:var(--ink) !important; }
+input:focus,select:focus,textarea:focus,.filter-select:focus,.search-input:focus { border-color:var(--festive-gold) !important; box-shadow:0 0 0 4px rgba(217,169,40,.15) !important; }
+.result-card,.diamond-result,.calc-result { background:linear-gradient(145deg,#fff8df,#f2faf5) !important; border-color:rgba(217,169,40,.4) !important; }
+.result-value,.price,.product-price,.shop-product-price { color:var(--festive-red) !important; }
+.condition-badge { background:#fff1c7 !important; color:#6d1230 !important; }
+.category-badge,.card-badge.blue { background:#e7f5ec !important; color:#0e5334 !important; border-color:rgba(20,99,63,.24) !important; }
+.service-index,.shop-count span,.about-kicker { color:var(--festive-red) !important; }
+.service-card-foot,.review-service { color:var(--festive-green) !important; }
+.map-card-top,.contact-primary-actions a { border-color:rgba(217,169,40,.25) !important; }
+.contact-action-icon,.map-marker-icon { background:linear-gradient(145deg,#fff1aa,var(--festive-gold)) !important; color:var(--festive-red-dark) !important; }
 .btn-primary,.hero-btn.primary,.about-btn,.contact-btn,.review-btn,.buy-btn,.details-btn,.submit-btn,.pay-btn,#shop .btn-primary,#shop .details-btn { background:linear-gradient(135deg,#f5cc54 0%,var(--festive-gold) 24%,var(--festive-red) 68%,var(--festive-red-dark) 100%) !important; box-shadow:0 16px 34px rgba(143,23,56,.24) !important; }
 .btn-primary:hover,.hero-btn.primary:hover,.about-btn:hover,.buy-btn:hover,.submit-btn:hover { transform:translateY(-2px); box-shadow:0 20px 40px rgba(143,23,56,.32),0 0 0 4px rgba(217,169,40,.14) !important; }
 .nav a.active { background:linear-gradient(135deg,var(--festive-gold),var(--festive-red) 68%,var(--festive-red-dark)) !important; box-shadow:0 10px 22px rgba(143,23,56,.24) !important; }

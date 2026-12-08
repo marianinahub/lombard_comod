@@ -1,4 +1,4 @@
-import { ArrowRight, Clock3, CreditCard, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, Clock3, CreditCard, MapPin, MessageCircle, Phone, ShieldCheck, Sparkles } from "lucide-react";
 import logo from "/src/assets/logo.svg";
 import { branches } from "../data/branches";
 import "./footer.css";
@@ -10,6 +10,10 @@ export default function Footer() {
         <div className="footer-cta">
           <div><span className="footer-cta-icon"><ShieldCheck size={26} /></span><span><strong>Потрібна швидка оцінка?</strong><small>Розрахуйте орієнтовну суму онлайн</small></span></div>
           <a href="#calculator">Перейти до калькулятора <ArrowRight size={18} /></a>
+        </div>
+
+        <div className="footer-festive-note" aria-label="Новорічне привітання">
+          <span>❄</span><Sparkles size={16} /><strong>Зі святами та Новим роком!</strong><Sparkles size={16} /><span>❄</span>
         </div>
 
         <div className="footer-main">

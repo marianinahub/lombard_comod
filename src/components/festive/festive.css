@@ -40,19 +40,41 @@
 @keyframes festive-stars { to { background-position:0 38px; } }
 
 body { background:linear-gradient(180deg,#fff 0%,#fff9f2 45%,#f2faf6 100%); }
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:radial-gradient(circle at 8% 18%,rgba(217,169,40,.11),transparent 22%),radial-gradient(circle at 94% 42%,rgba(20,99,63,.09),transparent 24%),radial-gradient(circle at 18% 82%,rgba(143,23,56,.07),transparent 20%); }
 .header { border-top:18px solid transparent; background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,248,238,.95)); border-bottom-color:rgba(143,23,56,.16); }
 .header.scrolled { box-shadow:0 14px 34px rgba(95,13,38,.11); }
-.hero { padding-top:166px !important; background:radial-gradient(circle at 10% 15%,rgba(217,169,40,.16),transparent 26%),radial-gradient(circle at 92% 14%,rgba(143,23,56,.12),transparent 24%),linear-gradient(135deg,#fff 0%,#fff8ed 58%,#f0faf5 100%) !important; }
+.hero { position:relative; padding-top:166px !important; overflow:hidden; background:radial-gradient(circle at 10% 15%,rgba(217,169,40,.18),transparent 26%),radial-gradient(circle at 92% 14%,rgba(143,23,56,.15),transparent 24%),linear-gradient(135deg,#fff 0%,#fff8ed 58%,#edf8f2 100%) !important; }
+.hero::before,.hero::after { position:absolute; z-index:0; color:rgba(143,23,56,.08); font-size:clamp(120px,18vw,260px); line-height:1; pointer-events:none; }
+.hero::before { content:"❄"; left:-35px; bottom:-45px; transform:rotate(14deg); }
+.hero::after { content:"✦"; right:-18px; top:150px; color:rgba(217,169,40,.13); transform:rotate(18deg); }
+.hero > * { position:relative; z-index:1; }
 .hero-slider-shell { position:relative; border:3px solid rgba(217,169,40,.72) !important; box-shadow:0 22px 58px rgba(95,13,38,.2),0 0 0 7px rgba(255,255,255,.82),0 0 0 9px rgba(20,99,63,.12) !important; }
 .hero-slider-shell::after { content:"❄  ✦  ❄"; position:absolute; z-index:5; right:16px; top:17px; color:#fff1a8; font-size:18px; letter-spacing:5px; text-shadow:0 2px 10px rgba(50,4,18,.65); }
 .hero-slider-shell::before { content:"Святкові пропозиції"; position:absolute; z-index:5; top:14px; left:14px; padding:8px 14px; border-radius:999px; background:linear-gradient(135deg,var(--festive-red-dark),var(--festive-red)); color:#fff; font-size:12px; font-weight:900; box-shadow:0 8px 22px rgba(95,13,38,.28); }
-.section:nth-of-type(even) { background-image:radial-gradient(circle at 4% 10%,rgba(217,169,40,.07),transparent 20%),radial-gradient(circle at 96% 90%,rgba(20,99,63,.06),transparent 20%); }
+.section { position:relative; }
+.section:nth-of-type(even) { background-image:radial-gradient(circle at 4% 10%,rgba(217,169,40,.09),transparent 20%),radial-gradient(circle at 96% 90%,rgba(20,99,63,.08),transparent 20%); }
+.section:not(.product-shell)::before { content:"✦  ❄  ✦"; position:absolute; left:50%; top:11px; transform:translateX(-50%); color:rgba(143,23,56,.28); font-size:13px; letter-spacing:8px; white-space:nowrap; }
 .services-label,.calc-label,.about-label,.reviews-label,.contact-label,.shop-label,.product-badge,.card-badge,.badge { background:#fff7df !important; border-color:rgba(217,169,40,.36) !important; color:var(--festive-red-dark) !important; }
 .services-title span,.calc-title span,.about-heading span,.reviews-title span,.contact-heading span,.hero-title span { color:var(--festive-red) !important; }
 .btn-primary,.hero-btn.primary,.about-btn,.contact-btn,.review-btn,.buy-btn,.details-btn,.submit-btn,.pay-btn,#shop .btn-primary,#shop .details-btn { background:linear-gradient(135deg,#f5cc54 0%,var(--festive-gold) 24%,var(--festive-red) 68%,var(--festive-red-dark) 100%) !important; box-shadow:0 16px 34px rgba(143,23,56,.24) !important; }
+.btn-primary:hover,.hero-btn.primary:hover,.about-btn:hover,.buy-btn:hover,.submit-btn:hover { transform:translateY(-2px); box-shadow:0 20px 40px rgba(143,23,56,.32),0 0 0 4px rgba(217,169,40,.14) !important; }
 .nav a.active { background:linear-gradient(135deg,var(--festive-gold),var(--festive-red) 68%,var(--festive-red-dark)) !important; box-shadow:0 10px 22px rgba(143,23,56,.24) !important; }
+.calc-panel,.shop-hero-panel,.shop-toolbar,.about-main-card,.reviews-rating-board,.contact-layout { border-color:rgba(217,169,40,.24) !important; box-shadow:0 18px 48px rgba(75,11,31,.08) !important; }
+.service-card,.review-card,.branch-card,.product-card { position:relative; overflow:hidden; border-color:rgba(217,169,40,.24) !important; box-shadow:0 12px 34px rgba(75,11,31,.08) !important; transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease !important; }
+.service-card::before,.review-card::before,.product-card::before { content:""; position:absolute; z-index:2; inset:0 0 auto; height:3px; background:linear-gradient(90deg,var(--festive-red),var(--festive-gold),var(--festive-green)); opacity:.72; }
+.service-card:hover,.review-card:hover,.product-card:hover { transform:translateY(-5px) !important; border-color:rgba(217,169,40,.58) !important; box-shadow:0 22px 46px rgba(75,11,31,.15) !important; }
+.shop-promo-board { position:relative; overflow:hidden; border:1px solid rgba(255,241,168,.46) !important; background:radial-gradient(circle at 85% 0,rgba(255,241,168,.18),transparent 28%),linear-gradient(135deg,#4b091d,#8f1738 54%,#0d5637) !important; box-shadow:0 22px 55px rgba(72,8,29,.22) !important; }
+.shop-promo-board::after { content:"❄"; position:absolute; right:3%; bottom:-42px; color:rgba(255,255,255,.1); font-size:150px; line-height:1; transform:rotate(12deg); pointer-events:none; }
+.shop-promo-code { border-color:rgba(255,241,168,.5) !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 28px rgba(38,2,15,.2) !important; }
+.product-card .img-wrap { background:linear-gradient(145deg,#fff,#fff9ed 55%,#eff8f3) !important; }
+.product-card .price { color:var(--festive-red) !important; }
+.review-stars { color:var(--festive-gold) !important; text-shadow:0 2px 10px rgba(217,169,40,.18); }
+.review-avatar,.service-icon { background:linear-gradient(145deg,#fff5cc,#e5b936) !important; color:var(--festive-red-dark) !important; box-shadow:0 8px 20px rgba(143,23,56,.14); }
+.contact-work-status.open { border-color:rgba(20,99,63,.28) !important; background:linear-gradient(135deg,#f2fff8,#e2f5eb) !important; }
 .footer { background:linear-gradient(145deg,#3e091a,#6d1230 52%,#0e4c31) !important; }
 .footer-cta { background:linear-gradient(135deg,var(--festive-red),var(--festive-green)) !important; }
+.footer { position:relative; overflow:hidden; }
+.footer::before { content:"✦    ❄    ✦    ❄    ✦"; position:absolute; inset:18px 0 auto; color:rgba(255,241,168,.12); font-size:28px; text-align:center; letter-spacing:18px; pointer-events:none; }
 
-@media (max-width:760px) { .festive-banner { inset-block-start:84px; justify-content:flex-start; padding:8px 48px 8px 16px; } .festive-banner::before,.festive-banner::after,.festive-banner span { display:none; } .hero { padding-top:154px !important; } .festive-music span { display:none; } .festive-music { width:48px; padding:0; justify-content:center; } .festive-sound-card { padding:46px 22px 25px; } .festive-ornament { width:45px; height:57px; } .ornament-left { left:14px; } .ornament-right { right:14px; } }
+@media (max-width:760px) { .festive-banner { inset-block-start:84px; justify-content:flex-start; padding:8px 48px 8px 16px; } .festive-banner::before,.festive-banner::after,.festive-banner span { display:none; } .hero { padding-top:154px !important; } .hero::before { font-size:120px; opacity:.7; } .hero::after { display:none; } .section:not(.product-shell)::before { top:7px; font-size:11px; } .festive-music span { display:none; } .festive-music { width:48px; padding:0; justify-content:center; } .festive-sound-card { padding:46px 22px 25px; } .festive-ornament { width:45px; height:57px; } .ornament-left { left:14px; } .ornament-right { right:14px; } .shop-promo-board::after { font-size:100px; right:-18px; } }
 @media (prefers-reduced-motion:reduce) { .snowfall { display:none; } .festive-music.is-playing,.festive-lights i,.festive-banner::before,.festive-banner::after,.festive-sound-gate::before { animation:none; } }

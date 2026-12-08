@@ -12,6 +12,7 @@ import Shop from "./components/shop/Shop";
 import ProductPage from "./components/pages/ProductPage";
 import AddProduct from "./components/shop/AddProduct";
 import ScrollTop from "./components/scrollTop/ScrollTop";
+import FestiveExperience from "./components/festive/FestiveExperience";
 import "./styles/professional.css";
 
 function Home() {
@@ -59,6 +60,8 @@ export default function App() {
   return (
 
     <>
+
+      <FestiveExperience />
 
       <Header />
 

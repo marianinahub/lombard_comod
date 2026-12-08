@@ -1,0 +1,30 @@
+:root { --festive-red:#8f1738; --festive-red-dark:#5f0d26; --festive-gold:#d9a928; --festive-gold-light:#fff1a8; --festive-green:#14633f; }
+
+.festive-banner { position:fixed; inset:82px 0 auto; z-index:990; min-height:42px; display:flex; align-items:center; justify-content:center; gap:10px; padding:8px 52px; background:linear-gradient(110deg,var(--festive-red-dark),var(--festive-red) 48%,var(--festive-green)); color:#fff; box-shadow:0 8px 24px rgba(95,13,38,.24); font-size:14px; }
+.festive-banner strong { color:var(--festive-gold-light); }
+.festive-banner span { color:rgba(255,255,255,.86); }
+.festive-banner button { position:absolute; right:18px; width:30px; height:30px; display:grid; place-items:center; border-radius:50%; background:rgba(255,255,255,.13); color:#fff; }
+.festive-lights { position:fixed; inset:0 0 auto; z-index:1100; height:8px; pointer-events:none; background:repeating-linear-gradient(90deg,#ffd44f 0 14px,#b51f45 14px 28px,#2c8b61 28px 42px,#52bfe9 42px 56px); box-shadow:0 2px 12px rgba(217,169,40,.55); }
+.snowfall { position:fixed; inset:0; z-index:900; overflow:hidden; pointer-events:none; }
+.snowfall i { position:absolute; top:-24px; left:var(--snow-left); width:var(--snow-size); height:var(--snow-size); border-radius:50%; background:rgba(255,255,255,.9); box-shadow:0 0 5px rgba(255,255,255,.9); animation:festive-snow var(--snow-duration) linear infinite; animation-delay:var(--snow-delay); opacity:var(--snow-opacity); }
+@keyframes festive-snow { to { transform:translate3d(var(--snow-drift),105vh,0) rotate(360deg); } }
+.festive-music { position:fixed; right:18px; bottom:20px; z-index:1200; min-height:48px; display:inline-flex; align-items:center; gap:9px; padding:0 16px; border:1px solid rgba(255,241,168,.5); border-radius:999px; background:linear-gradient(135deg,var(--festive-red-dark),var(--festive-red)); color:#fff; box-shadow:0 14px 32px rgba(95,13,38,.3); font-size:13px; font-weight:900; }
+.festive-music.is-playing { background:linear-gradient(135deg,#0f4f32,var(--festive-green)); animation:festive-pulse 1.5s ease-in-out infinite; }
+@keyframes festive-pulse { 50% { box-shadow:0 14px 38px rgba(20,99,63,.44),0 0 0 7px rgba(217,169,40,.12); } }
+
+body { background:linear-gradient(180deg,#fff 0%,#fff9f2 45%,#f2faf6 100%); }
+.header { border-top:8px solid transparent; background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,248,238,.95)); border-bottom-color:rgba(143,23,56,.16); }
+.header.scrolled { box-shadow:0 14px 34px rgba(95,13,38,.11); }
+.hero { padding-top:166px !important; background:radial-gradient(circle at 10% 15%,rgba(217,169,40,.16),transparent 26%),radial-gradient(circle at 92% 14%,rgba(143,23,56,.12),transparent 24%),linear-gradient(135deg,#fff 0%,#fff8ed 58%,#f0faf5 100%) !important; }
+.hero-slider-shell { position:relative; border:3px solid rgba(217,169,40,.62) !important; box-shadow:0 22px 58px rgba(95,13,38,.2),0 0 0 7px rgba(255,255,255,.82) !important; }
+.hero-slider-shell::before { content:"Святкові пропозиції"; position:absolute; z-index:5; top:14px; left:14px; padding:8px 14px; border-radius:999px; background:linear-gradient(135deg,var(--festive-red-dark),var(--festive-red)); color:#fff; font-size:12px; font-weight:900; box-shadow:0 8px 22px rgba(95,13,38,.28); }
+.section:nth-of-type(even) { background-image:radial-gradient(circle at 4% 10%,rgba(217,169,40,.07),transparent 20%),radial-gradient(circle at 96% 90%,rgba(20,99,63,.06),transparent 20%); }
+.services-label,.calc-label,.about-label,.reviews-label,.contact-label,.shop-label,.product-badge,.card-badge,.badge { background:#fff7df !important; border-color:rgba(217,169,40,.36) !important; color:var(--festive-red-dark) !important; }
+.services-title span,.calc-title span,.about-heading span,.reviews-title span,.contact-heading span,.hero-title span { color:var(--festive-red) !important; }
+.btn-primary,.hero-btn.primary,.about-btn,.contact-btn,.review-btn,.buy-btn,.details-btn,.submit-btn,.pay-btn,#shop .btn-primary,#shop .details-btn { background:linear-gradient(135deg,#f5cc54 0%,var(--festive-gold) 24%,var(--festive-red) 68%,var(--festive-red-dark) 100%) !important; box-shadow:0 16px 34px rgba(143,23,56,.24) !important; }
+.nav a.active { background:linear-gradient(135deg,var(--festive-gold),var(--festive-red) 68%,var(--festive-red-dark)) !important; box-shadow:0 10px 22px rgba(143,23,56,.24) !important; }
+.footer { background:linear-gradient(145deg,#3e091a,#6d1230 52%,#0e4c31) !important; }
+.footer-cta { background:linear-gradient(135deg,var(--festive-red),var(--festive-green)) !important; }
+
+@media (max-width:760px) { .festive-banner { inset-block-start:74px; justify-content:flex-start; padding:8px 48px 8px 16px; } .festive-banner span { display:none; } .hero { padding-top:142px !important; } .festive-music span { display:none; } .festive-music { width:48px; padding:0; justify-content:center; } }
+@media (prefers-reduced-motion:reduce) { .snowfall { display:none; } .festive-music.is-playing { animation:none; } }
